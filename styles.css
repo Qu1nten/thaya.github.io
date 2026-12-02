@@ -66,8 +66,8 @@ nav::after {
        shape of header-edge.svg used as a mask, so the grain carries on
        seamlessly through the fade */
     background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
-    -webkit-mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
-            mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
+    -webkit-mask: var(--header-edge) repeat-x top left / 240px 28px;
+            mask: var(--header-edge) repeat-x top left / 240px 28px;
     pointer-events: none;
 }
 
@@ -771,8 +771,8 @@ html.modal-open body {
     bottom: 0;
     height: 120px;             /* Taller than the nav edge: a slow, gradual fade */
     background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
-    -webkit-mask: url('/images/icons/banner-edge.svg') repeat-x 0 0 / 240px 120px;
-            mask: url('/images/icons/banner-edge.svg') repeat-x 0 0 / 240px 120px;
+    -webkit-mask: var(--banner-edge) repeat-x 0 0 / 240px 120px;
+            mask: var(--banner-edge) repeat-x 0 0 / 240px 120px;
     pointer-events: none;
 }
 
@@ -816,10 +816,10 @@ body.home .nav-backdrop {
     background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
     -webkit-mask:
         linear-gradient(#000, #000) top left / 100% var(--solid) no-repeat,
-        url('/images/icons/header-fade.svg') 0 var(--solid) / 240px var(--fade) repeat-x;
+        var(--header-fade) 0 var(--solid) / 240px var(--fade) repeat-x;
             mask:
         linear-gradient(#000, #000) top left / 100% var(--solid) no-repeat,
-        url('/images/icons/header-fade.svg') 0 var(--solid) / 240px var(--fade) repeat-x;
+        var(--header-fade) 0 var(--solid) / 240px var(--fade) repeat-x;
 }
 
 @media (max-width: 768px) {
@@ -829,8 +829,14 @@ body.home .nav-backdrop {
     }
 }
 
+/* Arriving via /#projects: hidden for the moment before the jump (index.html,
+   script.js), so the banner never flashes by. The grey page background stays. */
+html.arriving body {
+    visibility: hidden;
+}
+
 body.home .home-banner {
-    z-index: 300;              /* Over the backdrop, under the links */
+    z-index: 300;             /* Over the backdrop, under the links */
 }
 
 body.home:not(.past-banner) nav a {
@@ -1454,6 +1460,14 @@ body.scrolled .to-top {
    Strength: opacity='0.08' inside the SVG. Coarseness: baseFrequency
    (lower = bigger grain). */
 :root {
+    /* The mask edges from images/icons (banner-edge, header-fade, header-edge.svg),
+       built in here so they are ready on the very first paint: as separate
+       files they arrive a moment late (notably in Firefox), and until then the
+       banner's green tint shows through as a band behind the nav. Edit the
+       .svg files, then paste them back in here, URL-encoded. */
+    --banner-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0'    stop-opacity='1'/%3E%3Cstop offset='0.1'  stop-opacity='1'/%3E%3Cstop offset='0.20' stop-opacity='0.961'/%3E%3Cstop offset='0.30' stop-opacity='0.851'/%3E%3Cstop offset='0.40' stop-opacity='0.688'/%3E%3Cstop offset='0.50' stop-opacity='0.500'/%3E%3Cstop offset='0.60' stop-opacity='0.317'/%3E%3Cstop offset='0.70' stop-opacity='0.165'/%3E%3Cstop offset='0.80' stop-opacity='0.061'/%3E%3Cstop offset='0.90' stop-opacity='0.011'/%3E%3Cstop offset='1.00' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='5' stitchTiles='stitch' result='noise'/%3E%3CfeColorMatrix in='noise' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0' result='n'/%3E%3CfeComposite in='SourceAlpha' in2='n' operator='arithmetic' k1='-0.8' k2='1.6' k3='0' k4='0' result='mix'/%3E%3CfeFlood flood-color='%23eeeeee'/%3E%3CfeComposite in2='mix' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='240' height='120' fill='url(%23fade)' filter='url(%23grain)'/%3E%3C/svg%3E");
+    --header-fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0'    stop-opacity='1'/%3E%3Cstop offset='0.2'  stop-opacity='0.88'/%3E%3Cstop offset='0.4'  stop-opacity='0.62'/%3E%3Cstop offset='0.6'  stop-opacity='0.34'/%3E%3Cstop offset='0.8'  stop-opacity='0.12'/%3E%3Cstop offset='1'    stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='5' stitchTiles='stitch' result='noise'/%3E%3CfeColorMatrix in='noise' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0' result='n'/%3E%3CfeComposite in='SourceAlpha' in2='n' operator='arithmetic' k2='1.1' k3='-0.45' k4='0.2' result='mix'/%3E%3CfeFlood flood-color='%23eeeeee'/%3E%3CfeComposite in2='mix' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='240' height='80' fill='url(%23fade)' filter='url(%23grain)'/%3E%3C/svg%3E");
+    --header-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cdefs%3E%3ClinearGradient id='fade' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0'    stop-opacity='1'/%3E%3Cstop offset='0.2'  stop-opacity='0.88'/%3E%3Cstop offset='0.4'  stop-opacity='0.62'/%3E%3Cstop offset='0.6'  stop-opacity='0.34'/%3E%3Cstop offset='0.8'  stop-opacity='0.12'/%3E%3Cstop offset='1'    stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='5' stitchTiles='stitch' result='noise'/%3E%3CfeColorMatrix in='noise' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0' result='n'/%3E%3CfeComposite in='SourceAlpha' in2='n' operator='arithmetic' k2='1.1' k3='-0.45' k4='0.2' result='mix'/%3E%3CfeFlood flood-color='%23eeeeee'/%3E%3CfeComposite in2='mix' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='240' height='28' fill='url(%23fade)' filter='url(%23grain)'/%3E%3C/svg%3E");
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
 }
 

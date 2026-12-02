@@ -264,6 +264,31 @@ const modal = (function () {
     document.body.appendChild(button);
 })();
 
+// --- ARRIVING ON A SECTION LINK (/#projects) ---
+// index.html keeps the page hidden (html.arriving) so the banner doesn't
+// flash by before the browser scrolls down. Jump there instantly, then show it.
+(function () {
+    const root = document.documentElement;
+    if (!root.classList.contains('arriving')) return;
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+        root.style.scrollBehavior = 'auto';   // No smooth scroll for this jump
+        target.scrollIntoView();
+        root.style.scrollBehavior = '';
+    }
+    // Show it once the edge masks (styles.css) are decoded too: until then the
+    // banner's green tint would peek out behind the nav as a band
+    const masks = ['--banner-edge', '--header-fade'].map(name => {
+        const m = getComputedStyle(root).getPropertyValue(name).match(/url\(["']?(.*?)["']?\)$/);
+        if (!m) return Promise.resolve();
+        const img = new Image();
+        img.src = m[1];
+        return img.decode().catch(() => {});
+    });
+    Promise.all(masks).then(() =>
+        requestAnimationFrame(() => root.classList.remove('arriving')));
+})();
+
 // --- NAV STATE ON SCROLL ---
 // body.scrolled: shows the ^ button. body.past-banner (homepage): the banner
 // has scrolled away from under the links, so they turn dark. (The grey bar
