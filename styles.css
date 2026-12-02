@@ -12,12 +12,11 @@
 
 /* Site colours. The greens are dark enough to read on the light grey
    background (WCAG contrast): --green for large headings and links (3.5:1),
-   --green-text for small green text (4.5:1), --olive for hover / active
-   states (3.2:1). */
+   --green-text for small green text (4.5:1) and for hover on green links.
+   */
 :root {
     --green: #5b8a3c;
     --green-text: #4e772d;
-    --olive: #7d8a3f;
 }
 
 html {
@@ -70,9 +69,6 @@ nav::after {
     -webkit-mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
             mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
     pointer-events: none;
-    /* 0 at the top of the page, builds up smoothly over the first pixels of
-       scrolling (--edge is set in script.js) so the edge never pops in */
-    opacity: var(--edge, 0);
 }
 
 nav a {
@@ -81,6 +77,7 @@ nav a {
     color: #21221c;
     font-size: 34px;
     font-weight: bold;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);    /* Barely-there shadow on white; the banner rule below uses a stronger one */
     transition: color 0.3s ease;
     font-family: madink, sans-serif;
 }
@@ -93,14 +90,14 @@ nav a {
 }
 
 nav a.active {          /* The section you're in (set by script.js) */
-    color: var(--olive);
+    color: var(--green);
 }
 
 /* Only on devices with a real pointer: on touchscreens a tap leaves the link
    in :hover, so Contact would stay green after scrolling away again */
 @media (hover: hover) {
     nav a:hover {
-        color: var(--olive);
+        color: var(--green);
     }
 }
 
@@ -142,6 +139,9 @@ p {
 
 
 .projects-grid {
+    /* Clicking "Projecten" (#projects) stops this far below the top, so the
+       first drawings sit clear of the nav bar instead of right under it */
+    scroll-margin-top: 110px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
@@ -223,12 +223,8 @@ p {
     transform: translate(-50%, -54%) scale(1.1);
 }
 
-.card-stamp:hover .card-logo,
-.card-stamp:focus-visible .card-logo,
-.card-stamp.is-active .card-logo {
-    opacity: 0;
-}
-
+/* The green logo stays fully visible underneath: the photo fades in on top
+   of it, so the stamp never turns pale/white halfway through the fade */
 .card-stamp:hover .card-pic,
 .card-stamp:focus-visible .card-pic,
 .card-stamp.is-active .card-pic {
@@ -242,7 +238,7 @@ p {
     width: 86%;
     transform: translate(-50%, -6px);
     font-size: 22px;
-    color: var(--olive);
+    color: var(--green);
     text-align: center;
     opacity: 0;
     transition: opacity 0.4s ease, transform 0.4s ease;
@@ -504,7 +500,7 @@ html.modal-open body {
 
 .modal-close:hover,
 .modal-close:focus-visible {
-    color: var(--olive);
+    color: var(--green);
 }
 
 /* Previous / next */
@@ -517,7 +513,7 @@ html.modal-open body {
 
 .arrow:hover,
 .arrow:focus-visible {
-    color: var(--olive);
+    color: var(--green-text);
     transform: translateY(-50%) scale(1.2);
 }
 
@@ -708,20 +704,195 @@ html.modal-open body {
     line-height: 1.5;
 }
 
-/* Homepage heading block: as wide as the name, so the introduction below
-   runs exactly to the end of "Hilara" */
-.home-heading {
-    width: fit-content;
-    max-width: 100%;
+/* Homepage banner: full-width photo straight under the nav bar, with the
+   name and tagline in white on top of it. The bottom edge dissolves into the
+   page with a soft grainy fade (banner-edge.svg). */
+.home-banner {
+    position: relative;
+    align-self: stretch;       /* Edge to edge, like the nav bar */
+    /* A full screen of photo with the 120px fade hanging 40px below it: only
+       the faint start of the fade shows at the bottom of the screen, the rest
+       comes into view as you scroll. Grows if the text needs more room. */
+    min-height: max(calc(100vh + 40px), 540px);
+    min-height: max(calc(100svh + 40px), 540px);
+    padding: 60px 0 100px;     /* Text centred on the first screen, clear of the fade */
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Homepage: short introduction under the tagline. width 0 + min-width 100%
-   lets the name set the width, the text just wraps inside it */
-.text-container p.home-intro {
+/* Green tint (the site's --green, #5b8a3c, at 25%) over the photo so the
+   white text stays readable. Same z-index as the photo but later in the
+   HTML, so it lies on the photo and still under the text. */
+.banner-tint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(91, 138, 60, 0.25);
+    pointer-events: none;
+}
+
+/* Banner photos: stacked slides that crossfade (script.js). Each slide sets
+   its photo (--photo) and crop (--pos) in index.html. The new slide
+   (.is-active) fades in on top while the previous one (.is-prev) stays fully
+   visible underneath until it is covered, so the banner never dips to grey
+   halfway. z-index -1 keeps the slides behind the text, the top gradient and
+   the bottom fade, inside the banner. */
+.banner-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    background: var(--photo) var(--pos, center) / cover no-repeat;
+    opacity: 0;                /* Hidden instantly (it's already covered) */
+}
+
+.banner-slide.is-prev {
+    opacity: 1;
+    z-index: 1;
+}
+
+.banner-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 1s ease;   /* Only fading in is animated */
+}
+
+.home-banner::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;             /* Taller than the nav edge: a slow, gradual fade */
+    background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
+    -webkit-mask: url('/images/icons/banner-edge.svg') repeat-x 0 0 / 240px 120px;
+            mask: url('/images/icons/banner-edge.svg') repeat-x 0 0 / 240px 120px;
+    pointer-events: none;
+}
+
+/* Homepage: the nav floats over the banner. Fixed instead of sticky takes it
+   out of the flow, so the banner photo starts at the very top of the page,
+   with the links in white on it. A soft dark gradient at the top of the
+   photo keeps them readable.
+   The grey bar is a separate fixed layer (.nav-backdrop) stacked BEHIND the
+   banner but in front of the rest of the page: the banner simply slides
+   off it as you scroll, so the bar is uncovered from underneath and never
+   shows over the photo. Pure CSS, so it can't lag behind the scroll and
+   flash. Stacking: page content < backdrop (200) < banner (300) < links
+   (8000). The backdrop is solid down to just under the link text and then
+   fades out over a long grainy edge (header-fade.svg). */
+body.home nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    background: transparent;
+}
+
+body.home nav::after {
+    display: none;             /* The backdrop has its own, longer fade */
+}
+
+.nav-backdrop {
+    display: none;             /* Homepage only */
+}
+
+body.home .nav-backdrop {
+    --solid: 64px;             /* Solid grey down to just under the links */
+    --fade: 80px;              /* Then a long grainy fade */
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--solid) + var(--fade));
+    z-index: 200;              /* Above the project cards (max 100) */
+    pointer-events: none;
+    background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
+    -webkit-mask:
+        linear-gradient(#000, #000) top left / 100% var(--solid) no-repeat,
+        url('/images/icons/header-fade.svg') 0 var(--solid) / 240px var(--fade) repeat-x;
+            mask:
+        linear-gradient(#000, #000) top left / 100% var(--solid) no-repeat,
+        url('/images/icons/header-fade.svg') 0 var(--solid) / 240px var(--fade) repeat-x;
+}
+
+@media (max-width: 768px) {
+    body.home .nav-backdrop {
+        --solid: 46px;
+        --fade: 60px;
+    }
+}
+
+body.home .home-banner {
+    z-index: 300;              /* Over the backdrop, under the links */
+}
+
+body.home:not(.past-banner) nav a {
+    color: #ffffff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* No green "Projecten" while on the banner: the white rule above also wins
+   over nav a.active, so the link only turns green once you've scrolled down
+   to the projects (body.past-banner). Hover still turns it green. */
+
+@media (hover: hover) {
+    body.home:not(.past-banner) nav a:hover {
+        color: var(--green);
+    }
+}
+
+.home-banner::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 180px;
+    background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+.home-banner-text {
+    position: relative;        /* Above the gradient */
+}
+
+/* Name and tagline (same sizes as the site's other headings): a block as
+   wide as the name, centred in the banner;
+   the tagline starts under the "T", like the reference layout */
+.home-banner-text {
+    width: fit-content;
+    max-width: 90%;
+    text-align: left;
+}
+
+.home-banner h1 {
+    color: #ffffff;
+    line-height: 1;
+    margin: 0;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
+}
+
+.home-banner p {
+    color: #ffffff;
+    margin: 0.8em 0 0;
+    /* width 0 + min-width 100%: the name sets the width, the tagline wraps
+       inside it, so it always stays within the name's block on the banner */
     width: 0;
     min-width: 100%;
-    max-width: none;
-    margin: 18px 0 0;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Homepage introduction, in the banner under the tagline */
+.home-banner p.home-intro {
+    margin-top: 18px;
+    line-height: 1.5;
     animation-delay: 0.3s;
 }
 
@@ -777,7 +948,7 @@ html.modal-open body {
 
 .project-nav-link:hover,
 .project-nav-link:hover strong {
-    color: var(--olive);
+    color: var(--green-text);
 }
 
 /* Planting plan list (Pachamama) */
@@ -892,9 +1063,51 @@ html.modal-open body {
 }
 
 .contact-info a:hover {
-    color: var(--olive);
+    color: var(--green-text);
 }
 
+
+/* Homepage: the same hand-drawn "^" in white, turned upside down, centred
+   at the bottom of the first screen; it scrolls down to the projects
+   (#projects). The banner reaches 40px below the screen, so 110px from its
+   bottom is 70px above the bottom of the screen, just over the fade. */
+.banner-down {
+    position: absolute;
+    left: 50%;
+    bottom: 110px;
+    z-index: 1;                /* Over the fade (::after) */
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    font-family: madink, sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    padding-top: 14px;         /* Same centring as .to-top */
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+    transform: rotate(180deg);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.banner-down:hover,
+.banner-down:focus-visible {
+    color: var(--green);
+    transform: rotate(180deg) translateY(-4px);   /* Rotated, so this nudges it down */
+    outline: none;
+}
+
+@media (max-width: 768px) {
+    .banner-down {
+        width: 44px;
+        height: 44px;
+        margin-left: -22px;
+        font-size: 48px;
+        padding-top: 10px;
+    }
+}
 
 /* Back-to-top arrow (added by script.js): hidden at the top of the page,
    fades in softly once body.scrolled is set */
@@ -930,7 +1143,7 @@ body.scrolled .to-top {
 
 .to-top:hover,
 .to-top:focus-visible {
-    color: var(--olive);
+    color: var(--green);
     transform: translateY(-4px);
 }
 
@@ -1050,7 +1263,7 @@ body.scrolled .to-top {
 
 /* Hover Effect */
 .video-link:hover {
-    color: var(--olive);        
+    color: var(--green);        
 }
 
 /* Mobile adjustment */
@@ -1067,7 +1280,7 @@ body.scrolled .to-top {
         transform: scale(1);
     }
     10% {
-        color: var(--olive);        /* Flash: olive */
+        color: var(--green-text);   /* Flash: darker green */
         transform: scale(1.1); /* Scale Up: Peak size */
     }
     25% {
@@ -1252,7 +1465,7 @@ nav,
 
 /* Keyboard focus (Tab): a green ring round links and buttons. Only shown
    for keyboard use (:focus-visible), never after a mouse click. The lightbox
-   buttons and the ^ arrow light up olive instead (see their own rules). */
+   buttons and the ^ arrow light up green instead (see their own rules). */
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--green-text);
@@ -1274,5 +1487,86 @@ button:focus-visible {
 }
 
 .not-found-links a:hover {
-    color: var(--olive);
+    color: var(--green);
+}
+
+/* ------------------------------------------------------------------
+   Project pages (<body class="project">): an editorial layout with wide
+   side margins. Images sit in a centred column of ~1000px, text in a
+   narrower reading column inside it, with smaller type and more air
+   between sections. Desktop only; mobile keeps the layout above.
+   ------------------------------------------------------------------ */
+@media (min-width: 769px) {
+    body.project .image-container,
+    body.project .video-container {
+        width: 80%;
+        max-width: 1000px;
+        padding: 12px 0;
+    }
+
+    body.project .image-grid {
+        gap: 24px;
+    }
+
+    /* Four images: a 2x2 block instead of 3 + 1 lonely image on its own row */
+    body.project .image-grid:not(.match-height):has(> img:nth-child(4):last-child) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Every image block fills the same column, so all image edges line up
+       with each other (the narrow variants are only kept for the one small
+       drawing, which blends into the page and has no visible edge) */
+    body.project .image-container.image-grid-narrow,
+    body.project .image-container.image-grid-narrow2 { max-width: 1000px; }
+    body.project .image-container.image-grid-narrow3 { max-width: 440px; }
+
+    /* Reading column: narrower than the images, centred */
+    body.project .text-container {
+        width: 80%;
+        max-width: 680px;
+        margin: 56px auto;
+    }
+
+    /* Title block at the top: a little closer to the first image */
+    body.project .text-container:first-of-type {
+        margin: 40px auto 36px;
+    }
+
+    body.project h1 {
+        font-size: 64px;
+        margin: 0 0 6px;
+    }
+
+    body.project .text-container p {
+        font-size: 17px;
+        line-height: 1.75;
+    }
+
+    body.project .text-container p.project-subtitle {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    body.project .text-container p.project-quote {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    body.project .plant-group ul {
+        font-size: 15px;
+    }
+
+    body.project .spacer {
+        height: 40px;
+    }
+
+    body.project .project-nav {
+        width: 80%;
+        max-width: 1000px;
+        margin-top: 80px;
+    }
+
+    body.project .project-nav-link strong {
+        font-size: 24px;
+    }
 }

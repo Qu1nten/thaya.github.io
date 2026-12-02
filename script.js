@@ -264,14 +264,40 @@ const modal = (function () {
     document.body.appendChild(button);
 })();
 
-// --- NAV EDGE ON SCROLL ---
-// Sets --edge (0 → 1 over the first 30px) for the grainy fade under the nav
+// --- NAV STATE ON SCROLL ---
+// body.scrolled: shows the ^ button. body.past-banner (homepage): the banner
+// has scrolled away from under the links, so they turn dark. (The grey bar
+// itself needs no script: it sits behind the banner, see .nav-backdrop.)
+const homeBanner = document.querySelector('.home-banner');
+const navBar = document.querySelector('nav');
 function updateNavOnScroll() {
     document.body.classList.toggle('scrolled', window.scrollY > 60);
-    document.body.style.setProperty('--edge', Math.min(window.scrollY / 30, 1).toFixed(3));
+    if (homeBanner && navBar) {
+        const bannerBottom = homeBanner.getBoundingClientRect().bottom;
+        document.body.classList.toggle('past-banner', bannerBottom <= navBar.offsetHeight + 60);
+    }
 }
 window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+window.addEventListener('resize', updateNavOnScroll);
 updateNavOnScroll(); // Correct state when the page loads already scrolled
+
+// --- HOMEPAGE BANNER SLIDES ---
+// Every 3s the next photo fades in (1s, see .banner-slide) over the current
+// one, which is hidden once it is fully covered. Skipped with reduced motion.
+(function () {
+    const slides = document.querySelectorAll('.banner-slide');
+    if (slides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let current = 0;
+    setInterval(() => {
+        const prev = slides[current];
+        current = (current + 1) % slides.length;
+        prev.classList.replace('is-active', 'is-prev');
+        slides[current].classList.add('is-active');
+        // Once the new photo has fully faded in, drop the one underneath
+        setTimeout(() => prev.classList.remove('is-prev'), 1000);
+    }, 3000);
+})();
 
 // --- FADE IMAGES IN ONCE LOADED ---
 // Images stay hidden until fully downloaded, then fade in (.loaded in
@@ -285,6 +311,23 @@ document.querySelectorAll('.image-grid img, .about-photo').forEach(img => {
         img.addEventListener('error', show, { once: true });
     }
 });
+
+// --- DECODE THE COVER PHOTOS IN ADVANCE ---
+// The photo behind each stamp is invisible until hover, so the browser would
+// only unpack it on the first hover and show an empty stamp for a moment.
+// Decoding them up front (and keeping them referenced) makes hover instant.
+(function () {
+    const keep = [];
+    document.querySelectorAll('.card-stamp').forEach(card => {
+        const m = card.style.getPropertyValue('--photo').match(/url\(['"]?([^'")]+)/);
+        if (!m) return;
+        const img = new Image();
+        img.src = m[1];
+        img.decode().catch(() => {});
+        keep.push(img);
+    });
+    window.__coverPhotos = keep;
+})();
 
 // --- ACTIVE PROJECT CARD ON TOUCH SCREENS ---
 // Phones can't hover, so the stamp card closest to the middle of the screen
