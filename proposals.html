@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Cover proposals (temporary)</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* Temporary comparison page: three ideas for the home page project covers.
+       Not linked from the site; delete once a direction is chosen. */
+    .wrap { width: 92%; max-width: 1300px; margin: 40px auto 120px; text-align: left; }
+    .wrap > h1 { font-family: madink, sans-serif; color: var(--green); font-weight: normal; font-size: 44px; margin: 0 0 6px; }
+    .lead { color: #555; max-width: 760px; font-weight: 500; line-height: 1.5; }
+    .proposal { margin-top: 70px; }
+    .proposal header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+    .proposal h2 { font-family: madink, sans-serif; font-weight: normal; color: var(--green-text); font-size: 32px; margin: 0; }
+    .proposal h2 span { color: var(--olive); margin-right: 10px; }
+    .proposal p.why { color: #444; max-width: 820px; font-weight: 500; line-height: 1.55; margin: 8px 0 4px; }
+    .proposal ul { color: #555; font-weight: 500; line-height: 1.5; margin: 6px 0 22px; padding-left: 20px; max-width: 820px; }
+    .toggle {
+        font: 600 14px Nunito, sans-serif; color: var(--green-text); background: none;
+        border: 1.5px solid currentColor; border-radius: 999px; padding: 5px 14px; cursor: pointer;
+    }
+    .force .toggle, .toggle[aria-pressed="true"] { background: var(--green-text); color: #eee; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .c { position: relative; display: block; text-decoration: none; aspect-ratio: 1; border-radius: 12px; }
+    .c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    .c .mark {
+        position: absolute; background-color: #4e772d;
+        -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+    }
+    .c .t { font-family: madink, sans-serif; font-weight: normal; letter-spacing: .3px; }
+    .c .s { font: 600 13px/1.3 Nunito, sans-serif; }
+
+    /* ---------- A: Onthulling (reveal) ---------- */
+    .A .c { overflow: hidden; background: #e4e4df; box-shadow: inset 0 0 0 1px #d6d6cf; }
+    .A .c img { opacity: 0; transform: scale(1.06); transition: opacity .5s ease, transform .8s ease; }
+    .A .c::after { content: ''; position: absolute; inset: 0; border-radius: inherit;
+        background: linear-gradient(to top, rgba(20,28,12,.75), rgba(20,28,12,.05) 55%, rgba(20,28,12,.25));
+        opacity: 0; transition: opacity .5s ease; }
+    .A .c .mark { inset: 12% 12% 22%; transition: background-color .5s ease, transform .5s ease; z-index: 1; }
+    .A .c .label { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 16px 16px; z-index: 2; color: #f3f1e8;
+        opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+    .A .c .t { font-size: 21px; display: block; }
+    .A .c .s { opacity: .85; }
+    .A .c:hover img, .A .c:focus-visible img, .A.force .c img { opacity: 1; transform: none; }
+    .A .c:hover::after, .A .c:focus-visible::after, .A.force .c::after { opacity: 1; }
+    .A .c:hover .mark, .A .c:focus-visible .mark, .A.force .c .mark { background-color: #f3f1e8; transform: translateY(-20%) scale(.6); }
+    .A .c:hover .label, .A .c:focus-visible .label, .A.force .c .label { opacity: 1; transform: none; }
+
+    /* Shared by the A variants: plain paper card, logo in the middle,
+       title outside/under the photo so nothing sits on top of it */
+    .A1 .c, .A2 .c, .A3 .c { overflow: hidden; background: #e4e4df; box-shadow: inset 0 0 0 1px #d6d6cf; }
+    .A1 .c .mark, .A2 .c .mark, .A3 .c .mark, .A3 .c .pic { inset: 13% 13% 19%; }
+    .item { display: block; text-decoration: none; }
+    .A1 .item .meta, .A3 .item .meta { display: block; margin-top: 10px; font-family: madink, sans-serif; font-size: 19px;
+        color: var(--green-text); opacity: 0; transform: translateY(-6px); transition: opacity .35s ease .1s, transform .35s ease .1s; }
+
+    /* ---------- A1: Kijkgat (photo opens as a circle, nothing on top) ---------- */
+    .A1 .c img { clip-path: circle(0% at 50% 45%); transition: clip-path .65s cubic-bezier(.65,0,.25,1); }
+    .A1 .c .mark { transition: opacity .3s ease, transform .5s cubic-bezier(.3,1.6,.5,1); }
+    .A1 .item:hover img, .A1 .item:focus-visible img, .A1.force img { clip-path: circle(75% at 50% 45%); }
+    .A1 .item:hover .mark, .A1 .item:focus-visible .mark, .A1.force .mark { opacity: 0; transform: scale(1.25) rotate(10deg); }
+    .A1 .item:hover .meta, .A1 .item:focus-visible .meta, .A1.force .meta { opacity: 1; transform: none; }
+
+    /* ---------- A2: Sticker (logo becomes a tilted sticker, title on a tag) ---------- */
+    .A2 .c img { opacity: 0; transform: scale(1.08); transition: opacity .45s ease, transform .7s ease; }
+    .A2 .c .badge { position: absolute; inset: 13% 13% 19%; border-radius: 50%; z-index: 1;
+        transition: inset .5s cubic-bezier(.4,1.5,.5,1), background-color .3s ease, box-shadow .3s ease, transform .5s cubic-bezier(.4,1.8,.5,1); }
+    .A2 .c .mark { inset: 0; transition: inset .5s ease; }
+    .A2 .c .tag { position: absolute; left: 10px; bottom: 12px; z-index: 2; padding: 6px 12px 5px; border-radius: 4px;
+        background: #eeeeee; color: var(--green-text); font-family: madink, sans-serif; font-size: 17px; max-width: 70%;
+        box-shadow: 0 2px 6px rgba(0,0,0,.15); transform: translateY(160%) rotate(-3deg);
+        transition: transform .5s cubic-bezier(.35,1.6,.5,1) .05s; }
+    .A2 .item:hover img, .A2 .item:focus-visible img, .A2.force img { opacity: 1; transform: none; }
+    .A2 .item:hover .badge, .A2 .item:focus-visible .badge, .A2.force .badge {
+        inset: 10px 10px auto auto; width: 28%; aspect-ratio: 1; background: #eeeeee;
+        box-shadow: 0 2px 8px rgba(0,0,0,.18); transform: rotate(12deg); }
+    .A2 .item:hover .mark, .A2 .item:focus-visible .mark, .A2.force .mark { inset: 12%; }
+    .A2 .item:hover .tag, .A2 .item:focus-visible .tag, .A2.force .tag { transform: translateY(0) rotate(-3deg); }
+
+    /* ---------- A3: Doorkijk (the photo shows through the logo's ink) ---------- */
+    .A3 .c .pic { position: absolute; background: var(--photo) center / cover;
+        -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+        opacity: 0; transition: opacity .45s ease, transform .6s cubic-bezier(.3,1.5,.5,1); }
+    .A3 .c .mark { transition: opacity .45s ease, transform .6s cubic-bezier(.3,1.5,.5,1); }
+    .A3 .item:hover .pic, .A3 .item:focus-visible .pic, .A3.force .pic { opacity: 1; transform: scale(1.1) rotate(-3deg); }
+    .A3 .item:hover .mark, .A3 .item:focus-visible .mark, .A3.force .mark { opacity: 0; transform: scale(1.1) rotate(-3deg); }
+    .A3 .item:hover .meta, .A3 .item:focus-visible .meta, .A3.force .meta { opacity: 1; transform: none; }
+
+    /* ---------- A3 variants: shared ---------- */
+    .A3a .c, .A3b .c, .A3c .c { overflow: hidden; background: #e4e4df; box-shadow: inset 0 0 0 1px #d6d6cf; }
+    .A3a .c .mark, .A3b .c .mark, .A3c .c .mark { inset: 13% 13% 19%; z-index: 2; transition: opacity .4s ease, transform .5s cubic-bezier(.3,1.5,.5,1), background-color .4s ease; }
+    .A3a .item .meta, .A3b .item .meta, .A3c .item .meta { display: block; margin-top: 10px; font-family: madink, sans-serif; font-size: 19px;
+        color: var(--green-text); opacity: 0; transform: translateY(-6px); transition: opacity .35s ease .1s, transform .35s ease .1s; }
+    .A3a .item:hover .meta, .A3a .item:focus-visible .meta, .A3a.force .meta,
+    .A3b .item:hover .meta, .A3b .item:focus-visible .meta, .A3b.force .meta,
+    .A3c .item:hover .meta, .A3c .item:focus-visible .meta, .A3c.force .meta { opacity: 1; transform: none; }
+    /* The photo through the logo covers the WHOLE card (same as a full cover
+       photo), only masked to the logo's area, so it lines up exactly with a
+       full or ghosted copy of the photo underneath. */
+    .A3a .c .pic, .A3b .c .pic { position: absolute; inset: 0; z-index: 1; background: var(--photo) center / cover;
+        -webkit-mask: var(--logo) 50% 40.6% / 74% 68% no-repeat; mask: var(--logo) 50% 40.6% / 74% 68% no-repeat;
+        opacity: 0; transition: opacity .35s ease; }
+    .A3a .item:hover .pic, .A3a .item:focus-visible .pic, .A3a.force .pic,
+    .A3b .item:hover .pic, .A3b .item:focus-visible .pic, .A3b.force .pic { opacity: 1; }
+    .A3a .item:hover .mark, .A3a .item:focus-visible .mark, .A3a.force .mark,
+    .A3b .item:hover .mark, .A3b .item:focus-visible .mark, .A3b.force .mark { opacity: 0; }
+
+    /* ---------- A3a: Uitgroei (photo grows out of the logo into the full photo) ---------- */
+    .A3a .c img { opacity: 0; transition: opacity .3s ease; }
+    .A3a .item:hover img, .A3a .item:focus-visible img, .A3a.force img { opacity: 1; transition: opacity .6s ease .45s; }
+
+    /* ---------- A3b: Schaduwfoto (sharp in the logo, faint ghost around it) ---------- */
+    .A3b .c img { opacity: 0; filter: grayscale(1) contrast(.9); mix-blend-mode: multiply; transition: opacity .5s ease; }
+    .A3b .item:hover img, .A3b .item:focus-visible img, .A3b.force img { opacity: .32; }
+
+    /* ---------- A3c: Stempelafdruk (photo in a round stamp, logo printed over it in paper white) ---------- */
+    .A3c .c img { clip-path: circle(0% at 50% 47%); transition: clip-path .55s cubic-bezier(.35,1.35,.5,1); }
+    .A3c .item:hover img, .A3c .item:focus-visible img, .A3c.force img { clip-path: circle(41% at 50% 47%); }
+    .A3c .item:hover .mark, .A3c .item:focus-visible .mark, .A3c.force .mark {
+        background-color: #f6f4ec; transform: scale(.78) rotate(-6deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+
+    /* ---------- A3d/e/f: A3 with a much bigger logo, no tilt, no border ---------- */
+    .A3d .c, .A3f .c { overflow: hidden; background: #e4e4df; }
+    .A3e .c { overflow: visible; background: none; }
+    .A3d .c .mark, .A3d .c .pic, .A3e .c .mark, .A3e .c .pic { inset: 13% 13% 19%; }
+    .A3d .c .pic, .A3e .c .pic { position: absolute; background: var(--photo) center / cover;
+        -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+    .A3d .c .pic, .A3e .c .pic, .A3d .c .mark, .A3e .c .mark { transition: opacity .4s ease, transform .65s cubic-bezier(.3,1.25,.5,1); }
+    .A3d .c .pic, .A3e .c .pic, .A3f .c .pic { opacity: 0; }
+    .A3d .item .meta, .A3e .item .meta, .A3f .item .meta { display: block; margin-top: 10px; font-family: madink, sans-serif; font-size: 19px;
+        color: var(--green-text); opacity: 0; transform: translateY(-6px); transition: opacity .35s ease .1s, transform .35s ease .1s; }
+    .A3d .item:hover .meta, .A3d .item:focus-visible .meta, .A3d.force .meta,
+    .A3e .item:hover .meta, .A3e .item:focus-visible .meta, .A3e.force .meta,
+    .A3f .item:hover .meta, .A3f .item:focus-visible .meta, .A3f.force .meta { opacity: 1; transform: none; }
+    .A3d .item:hover .pic, .A3d .item:focus-visible .pic, .A3d.force .pic,
+    .A3e .item:hover .pic, .A3e .item:focus-visible .pic, .A3e.force .pic,
+    .A3f .item:hover .pic, .A3f .item:focus-visible .pic, .A3f.force .pic { opacity: 1; }
+    .A3d .item:hover .mark, .A3d .item:focus-visible .mark, .A3d.force .mark,
+    .A3e .item:hover .mark, .A3e .item:focus-visible .mark, .A3e.force .mark,
+    .A3f .item:hover .mark, .A3f .item:focus-visible .mark, .A3f.force .mark { opacity: 0; }
+
+    /* A3d Groot: the logo with the photo grows to fill the card */
+    .A3d .item:hover .pic, .A3d .item:focus-visible .pic, .A3d.force .pic,
+    .A3d .item:hover .mark, .A3d .item:focus-visible .mark, .A3d.force .mark { transform: scale(1.38) translateY(4%); }
+
+    /* A3e Zwevend: no card at all, the logo floats on the page and grows out */
+    .A3e .item:hover .pic, .A3e .item:focus-visible .pic, .A3e.force .pic,
+    .A3e .item:hover .mark, .A3e .item:focus-visible .mark, .A3e.force .mark { transform: scale(1.3) translateY(4%); }
+
+    /* A3f Venster: the photo stays still and the logo-shaped window grows over it */
+    .A3f .c .mark { inset: 13% 13% 19%; transition: opacity .35s ease; }
+    .A3f .c .pic { position: absolute; inset: 0; background: var(--photo) center / cover;
+        -webkit-mask: var(--logo) 50% 40.6% / 74% 68% no-repeat; mask: var(--logo) 50% 40.6% / 74% 68% no-repeat;
+        transition: opacity .35s ease, -webkit-mask-size .7s cubic-bezier(.3,1.2,.5,1), mask-size .7s cubic-bezier(.3,1.2,.5,1); }
+    .A3f .item:hover .pic, .A3f .item:focus-visible .pic, .A3f.force .pic { -webkit-mask-size: 118% 112%; mask-size: 118% 112%; }
+
+    /* ---------- B: Risograaf (duotone + stamp lands in corner) ---------- */
+    .B .c { overflow: hidden; background: #dfe4cf; }
+    .B .c img { filter: grayscale(1) contrast(1.1) brightness(1.05); mix-blend-mode: multiply; opacity: .45;
+        transition: filter .6s ease, opacity .6s ease, transform .8s ease; }
+    .B .c .badge { position: absolute; inset: 9% 9% 15%; border-radius: 50%; background: transparent; z-index: 1;
+        transition: inset .55s cubic-bezier(.5,1.6,.5,1), background-color .4s ease, box-shadow .4s ease; }
+    .B .c .mark { inset: 0; background-color: #3c5f22; transition: inset .55s ease; }
+    .B .c .label { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; background: #eeeeee;
+        border-radius: 8px; padding: 10px 12px; color: var(--green-text);
+        transform: translateY(130%); transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+    .B .c .t { font-size: 18px; display: block; }
+    .B .c .s { color: #666; }
+    .B .c:hover img, .B .c:focus-visible img, .B.force .c img { filter: none; opacity: 1; mix-blend-mode: normal; transform: scale(1.04); }
+    .B .c:hover .badge, .B .c:focus-visible .badge, .B.force .c .badge {
+        inset: 8px auto auto 8px; width: 31%; aspect-ratio: 1; background: #eeeeee; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+    .B .c:hover .mark, .B .c:focus-visible .mark, .B.force .c .mark { inset: 8%; }
+    .B .c:hover .label, .B .c:focus-visible .label, .B.force .c .label { transform: none; }
+
+    /* ---------- C: Postzegel (postage stamp, title always visible) ---------- */
+    .C .grid { gap: 34px 26px; }
+    .C .item { text-decoration: none; display: block; }
+    .C .c { background: #fbfaf6; border-radius: 3px; padding: 7%; box-sizing: border-box;
+        box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 16px rgba(0,0,0,.06);
+        transition: transform .45s cubic-bezier(.3,1.4,.5,1), box-shadow .45s ease; }
+    /* Perforated edge: page-coloured half circles bitten out along each side */
+    .C .c::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+        background:
+            radial-gradient(circle, #eeeeee 4.5px, transparent 5px) 0 -7px / 14px 14px round no-repeat,
+            radial-gradient(circle, #eeeeee 4.5px, transparent 5px) 0 calc(100% + 7px) / 14px 14px round no-repeat,
+            radial-gradient(circle, #eeeeee 4.5px, transparent 5px) -7px 0 / 14px 14px no-repeat round,
+            radial-gradient(circle, #eeeeee 4.5px, transparent 5px) calc(100% + 7px) 0 / 14px 14px no-repeat round; }
+    .C .c .photo { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; }
+    .C .c img { border-radius: 0; transition: transform .8s ease; }
+    .C .c .badge { position: absolute; right: -6%; bottom: -6%; width: 40%; aspect-ratio: 1; border-radius: 50%; z-index: 2;
+        background: #eeeeee; box-shadow: 0 0 0 3px #eeeeee, 0 0 0 4.5px #4e772d, 0 3px 10px rgba(0,0,0,.15);
+        transform: rotate(-12deg); transition: transform .45s cubic-bezier(.3,1.8,.5,1); }
+    .C .c .mark { inset: 9%; }
+    .C .meta, .C .c .photo { display: block; }
+    .C .meta { margin-top: 14px; padding-right: 30%; }
+    .C .meta .t { font-family: madink, sans-serif; font-size: 20px; color: var(--green-text); display: block; transition: color .3s ease; }
+    .C .meta .s { font: 600 13px/1.35 Nunito, sans-serif; color: #777; }
+    .C .item:hover .c, .C .item:focus-visible .c, .C.force .c { transform: translateY(-6px) rotate(-1.2deg);
+        box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 16px 30px rgba(0,0,0,.12); }
+    .C .item:hover img, .C .item:focus-visible img, .C.force img { transform: scale(1.06); }
+    .C .item:hover .badge, .C .item:focus-visible .badge, .C.force .badge { transform: rotate(0) scale(1.1); }
+    .C .item:hover .meta .t, .C .item:focus-visible .meta .t, .C.force .meta .t { color: var(--olive); }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Project covers: 3 voorstellen</h1>
+    <p class="lead">Tijdelijke vergelijkingspagina (niet gelinkt vanaf de site). Beweeg over de kaarten, of zet per voorstel <em>“toon hover”</em> aan om de twee toestanden naast elkaar te vergelijken.</p>
+
+    <section class="proposal A">
+        <header><h2><span>A</span>Onthulling</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">In rust alleen het groene stempel op papier: rustig en herkenbaar als jouw huisstijl. Bij hover is de foto de beloning: hij komt in volle kleur tevoorschijn, het stempel wordt wit en titel + ondertitel schuiven erin.</p>
+        <ul><li>Grootste verschil tussen rust en hover, dus het duidelijkst dat iets klikbaar is.</li><li>Nadeel: op telefoon (geen hover) zie je de foto pas als de kaart in het midden staat.</li></ul>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A1">
+        <header><h2><span>A1</span>Kijkgat</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Rustiger: bij hover gaat de foto open als een rond kijkgat vanuit het midden, het stempel draait weg, en alleen de titel verschijnt onder de kaart. Niets ligt meer óp de foto, geen donkere waas.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A2">
+        <header><h2><span>A2</span>Sticker</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Speelser: de foto komt in beeld, het stempel springt als scheve sticker in de hoek en de titel komt omhoog op een klein papieren labeltje. Alleen de titel, geen ondertitel.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3">
+        <header><h2><span>A3</span>Doorkijk</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Het minst druk: de foto verschijnt ín de lijnen van het stempel, dat een klein beetje kantelt. Het papier blijft rustig, de titel komt eronder. Subtiel, maar heel eigen.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3d">
+        <header><h2><span>A3d</span>Groot</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Zoals A3, maar het stempel groeit flink, tot het de kaart bijna vult. Niet schuin, geen rand om de kaart. Door de grotere lijnen zie je meer van de foto.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3e">
+        <header><h2><span>A3e</span>Zwevend</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Helemaal zonder kaart: alleen het stempel op de pagina. Bij hover groeit het groot uit, met de foto erin. Het luchtigst.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3f">
+        <header><h2><span>A3f</span>Venster</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">De foto staat stil en het stempel werkt als een venster dat groter wordt: hoe verder het groeit, hoe meer foto je ziet. Geen rand, niet schuin.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3a">
+        <header><h2><span>A3a</span>Uitgroei</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Eerst verschijnt de foto in de lijnen van het stempel (het A3-moment), en een halve tel later groeit de hele foto eromheen, naadloos, omdat het precies dezelfde foto op dezelfde plek is. Eindigt met een volledig duidelijke foto.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3b">
+        <header><h2><span>A3b</span>Schaduwfoto</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">De foto in het stempel is scherp en in kleur; de rest van de foto staat er heel licht en grijs omheen, zodat je ziet wát het is, terwijl het stempel de vorm blijft.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal A3c">
+        <header><h2><span>A3c</span>Stempelafdruk</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Omgekeerd: de foto verschijnt als een ronde afdruk met een klein veertje, en het stempel staat er in papierwit overheen. De foto is zelf goed te zien, het stempel blijft herkenbaar.</p>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal B">
+        <header><h2><span>B</span>Risograaf</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">De foto staat er altijd, maar als groen-grijze duotoon, zoals een risoprint, met het stempel er groot overheen. Bij hover springt de foto naar kleur, het stempel “landt” als ronde badge in de hoek en een papieren label met titel schuift omhoog.</p>
+        <ul><li>Je ziet meteen dat er echte projecten achter zitten, maar het blijft één rustig, groen geheel.</li><li>De beweging van het stempel maakt het speels en past bij het stempel-thema.</li></ul>
+        <div class="grid"></div>
+    </section>
+
+    <section class="proposal C">
+        <header><h2><span>C</span>Postzegel</h2><button class="toggle" aria-pressed="false">toon hover</button></header>
+        <p class="why">Elk project is een postzegel: foto in volle kleur met geperforeerde rand, het logo als poststempel in de hoek, en titel + soort project altijd leesbaar eronder. Bij hover tilt de zegel op en wordt het stempel “gezet”.</p>
+        <ul><li>Meest duidelijk en toegankelijk: titel altijd zichtbaar, werkt ook zonder hover (telefoon).</li><li>Meest eigen karakter; vraagt wel goede, scherpe coverfoto’s.</li></ul>
+        <div class="grid"></div>
+    </section>
+</div>
+
+<script>
+const projects = [
+    ['pyramidpark', 'Pyramid Park', 'Daktuin van HKU ontwerp', 'pyramidpark/pp1'],
+    ['fenix', 'ISE Fenix Project', 'Urban Design & Build Workshop', 'fenix/f1'],
+    ['thee', 'Zullen we even thee drinken?', 'Een kas voor rust en ontmoeting', 'thee/thee4'],
+    ['nietje', 'Het Nietje', 'Publieke architectonische voorziening', 'nietje/IMG_3129'],
+    ['arcadia', 'Arcadia Brug', 'Natuurinclusieve loopbrug', 'arcadia/a1'],
+    ['westerpark', 'Landmarks Westerpark', 'Landschapsopdracht', 'westerpark/w1'],
+    ['greenstreams', 'Green Streams', 'Stedenbouwkundig plan', 'streams/s3'],
+    ['pachamama', 'Pachamama', 'Designproject', 'pachamama/p6'],
+];
+const mark = slug => `<span class="mark" style="--logo:url('images/logos/${slug}-mark.svg')"></span>`;
+const img = path => `<img src="images/${path}.avif" alt="" loading="lazy">`;
+const label = (t, s) => `<span class="label"><span class="t">${t}</span><span class="s">${s}</span></span>`;
+const photoInLogo = ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c" style="--logo:url('images/logos/${slug}-mark.svg'); --photo:url('images/${p}.avif')">${img(p)}<span class="pic"></span>${mark(slug)}</span><span class="meta">${t}</span></a>`;
+const html = {
+    A: ([slug, t, s, p]) => `<a class="c" href="/${slug}">${img(p)}${mark(slug)}${label(t, s)}</a>`,
+    A1: ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c">${img(p)}${mark(slug)}</span><span class="meta">${t}</span></a>`,
+    A2: ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c">${img(p)}<span class="badge">${mark(slug)}</span><span class="tag">${t}</span></span></a>`,
+    A3: ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c" style="--logo:url('images/logos/${slug}-mark.svg'); --photo:url('images/${p}.avif')">${mark(slug)}<span class="pic"></span></span><span class="meta">${t}</span></a>`,
+    A3d: (d) => html.A3(d),
+    A3e: (d) => html.A3(d),
+    A3f: (d) => photoInLogo(d).replace(/<img[^>]*>/, ''),
+    A3a: (d) => photoInLogo(d),
+    A3b: (d) => photoInLogo(d),
+    A3c: ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c">${img(p)}${mark(slug)}</span><span class="meta">${t}</span></a>`,
+    B: ([slug, t, s, p]) => `<a class="c" href="/${slug}">${img(p)}<span class="badge">${mark(slug)}</span>${label(t, s)}</a>`,
+    C: ([slug, t, s, p]) => `<a class="item" href="/${slug}"><span class="c"><span class="photo">${img(p)}</span><span class="badge">${mark(slug)}</span></span><span class="meta"><span class="t">${t}</span><span class="s">${s}</span></span></a>`,
+};
+for (const key of ['A', 'A1', 'A2', 'A3', 'A3d', 'A3e', 'A3f', 'A3a', 'A3b', 'A3c', 'B', 'C']) {
+    const section = document.querySelector('.proposal.' + key);
+    section.querySelector('.grid').innerHTML = projects.map(html[key]).join('');
+    const btn = section.querySelector('.toggle');
+    btn.addEventListener('click', () => {
+        const on = section.classList.toggle('force');
+        btn.setAttribute('aria-pressed', on);
+    });
+}
+</script>
+</body>
+</html>

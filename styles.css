@@ -92,9 +92,16 @@ nav a {
     }
 }
 
-nav a:hover,
 nav a.active {          /* The section you're in (set by script.js) */
     color: var(--olive);
+}
+
+/* Only on devices with a real pointer: on touchscreens a tap leaves the link
+   in :hover, so Contact would stay green after scrolling away again */
+@media (hover: hover) {
+    nav a:hover {
+        color: var(--olive);
+    }
 }
 
 .text-container {
@@ -178,34 +185,59 @@ p {
     transition: z-index 0s;
 }
 
-/* Stamp cards: just the project's stamp logo (see images/logos). On hover
-   the stamp grows a little, turns olive green and the project name appears
-   underneath. */
-.card-logo {
+/* Stamp cards: the project's stamp logo (see images/logos), straight on the
+   page with no card behind it. On hover the project photo shows through the stamp's ink and the
+   stamp grows a little; the project name appears underneath.
+   The logo and photo come from --logo and --photo on each card in
+   index.html. */
+.card-logo,
+.card-pic {
     position: absolute;
     top: 42%;
-    left: 48%;            /* Centre of the 96% image area, like the other cards */
-    height: 84%;          /* The SVG has empty margin round the drawing */
+    left: 48%;            /* Centre of the 96% area the grid spacing is built around */
+    height: 80%;          /* The SVG has empty margin round the drawing */
     aspect-ratio: 1 / 1;
     transform: translate(-50%, -50%);
-    /* The SVG is used as a mask so the ink colour can change on hover */
-    background-color: #4e772d;
+    /* The SVG is used as a mask: green ink at rest, the photo on hover */
     -webkit-mask: var(--logo) center / contain no-repeat;
             mask: var(--logo) center / contain no-repeat;
-    transition: transform 0.4s ease, background-color 0.4s ease;
+    transition: transform 0.6s cubic-bezier(.3, 1.5, .5, 1), opacity 0.45s ease;
     pointer-events: none;
+}
+
+.card-logo {
+    background-color: #4e772d;
+}
+
+.card-pic {
+    background: var(--photo) center / cover;
+    opacity: 0;
+}
+
+.card-stamp:hover .card-logo,
+.card-stamp:focus-visible .card-logo,
+.card-stamp.is-active .card-logo,
+.card-stamp:hover .card-pic,
+.card-stamp:focus-visible .card-pic,
+.card-stamp.is-active .card-pic {
+    transform: translate(-50%, -54%) scale(1.1);
 }
 
 .card-stamp:hover .card-logo,
 .card-stamp:focus-visible .card-logo,
 .card-stamp.is-active .card-logo {
-    transform: translate(-50%, -50%) scale(1.08);
-    background-color: var(--olive);   /* Same olive as the hover colour */
+    opacity: 0;
+}
+
+.card-stamp:hover .card-pic,
+.card-stamp:focus-visible .card-pic,
+.card-stamp.is-active .card-pic {
+    opacity: 1;
 }
 
 .card-name {
     position: absolute;
-    top: 82%;
+    bottom: 9%;           /* Anchored to the bottom, so a second line grows upwards */
     left: 48%;
     width: 86%;
     transform: translate(-50%, -6px);
@@ -800,6 +832,11 @@ html.modal-open body {
     margin: 0 auto;
     font-size: 30px;
     color: var(--green);
+    /* The three socials always stay on one line */
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    white-space: nowrap;
 }
 
 .contact-info a {
@@ -840,10 +877,11 @@ html.modal-open body {
 
 @media (max-width: 768px) {
   .contact-info a {
-    font-size: 19px;
+    /* Shrinks with the screen so all three fit on one line, even at 320px */
+    font-size: clamp(14px, 4.6vw, 19px);
     color: var(--green-text);  /* Small text: darker green */
-    margin: 0 10px;
-     padding: 0px 0px;
+    margin: 0 clamp(6px, 2.5vw, 10px);
+    padding: 0;
   }
 }
 
@@ -1127,15 +1165,13 @@ body.scrolled .to-top {
     animation-delay: 0.2s;
 }
 
-/* Green heading with the dotted rule underneath */
+/* Green heading */
 .about-block h2 {
     font-family: madink, sans-serif;
     font-weight: normal;
     font-size: 36px;
     color: var(--green);
     margin: 0 0 16px;
-    padding-bottom: 6px;
-    border-bottom: 3px dotted #9ca763;
 }
 
 .about-bio p {
