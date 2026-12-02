@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Arcadia bridge stamp: greenhouse gables rising out of the block, banana plants spilling out, bridge as the bottom strip -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block: the greenhouse walls -->
+    <rect x="95" y="150" width="210" height="150" fill="#fff"/>
+
+    <!-- three glass gables rising out of the block -->
+    <path d="M95 150 L130.0 92 L165 150 Z" fill="#000" stroke="#fff" stroke-width="4"/><path d="M130.0 96 V150 M112.5 123.0 V150 M147.5 123.0 V150" stroke="#fff" stroke-width="2.2" fill="none"/>
+    <path d="M165 150 L200.0 108 L235 150 Z" fill="#000" stroke="#fff" stroke-width="4"/><path d="M200.0 112 V150 M182.5 131.0 V150 M217.5 131.0 V150" stroke="#fff" stroke-width="2.2" fill="none"/>
+    <path d="M235 150 L270.0 86 L305 150 Z" fill="#000" stroke="#fff" stroke-width="4"/><path d="M270.0 90 V150 M252.5 120.0 V150 M287.5 120.0 V150" stroke="#fff" stroke-width="2.2" fill="none"/>
+
+    <!-- glazing bars in the walls -->
+    <g fill="none" stroke="#000" stroke-width="2.6">
+      <path d="M118 154 V296 M142 154 V296 M165 154 V296 M188 154 V296 M212 154 V296 M235 154 V296 M258 154 V296 M282 154 V296"/>
+      <path d="M99 194 H301"/>
+    </g>
+
+    <!-- round planter with a little banana in the middle of the wooden path -->
+    <ellipse cx="200" cy="280" rx="40" ry="13" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <ellipse cx="200" cy="279" rx="25" ry="6" fill="#fff"/>
+    <path d="M196 276 L198 236 L202 236 L204 276 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M200.0 236.0 Q178.5 239.3 170.6 219.0 Q192.1 215.7 200.0 236.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M200.0 236.0 L172.9 220.4" stroke="#fff" stroke-width="2" fill="none"/><path d="M189.7 230.1 L189.9 217.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M183.8 226.7 L173.2 233.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M179.4 224.1 L179.6 211.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M200.0 236.0 Q207.9 215.7 229.4 219.0 Q221.5 239.3 200.0 236.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M200.0 236.0 L227.1 220.4" stroke="#fff" stroke-width="2" fill="none"/><path d="M210.3 230.1 L220.9 236.5" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M216.2 226.7 L216.0 214.2" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M220.6 224.1 L231.2 230.5" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M200.0 236.0 Q185.8 224.3 195.1 208.4 Q209.3 220.1 200.0 236.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M200.0 236.0 L195.5 210.6" stroke="#fff" stroke-width="2" fill="none"/><path d="M198.3 226.3 L206.6 218.8" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M197.3 220.8 L186.9 216.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M196.6 216.7 L204.9 209.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M200.0 236.0 Q195.6 217.4 212.7 208.8 Q217.1 227.4 200.0 236.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M200.0 236.0 L211.7 211.0" stroke="#fff" stroke-width="2" fill="none"/><path d="M204.4 226.5 L215.6 225.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M207.0 221.0 L200.9 211.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M208.9 217.0 L220.0 215.6" stroke="#fff" stroke-width="1.6" fill="none"/>
+
+    <!-- banana plants spilling out on both sides -->
+    <path d="M92 300 L94 226 L98 226 L100 300 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 Q67.1 235.4 50.9 209.6 Q79.8 200.2 96.0 226.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 L54.5 210.9" stroke="#fff" stroke-width="2" fill="none"/><path d="M80.2 220.3 L79.7 204.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M71.2 217.0 L60.4 229.0" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M64.4 214.5 L63.9 198.4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 226.0 Q70.3 215.4 74.0 187.9 Q99.7 198.4 96.0 226.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 L75.8 190.9" stroke="#fff" stroke-width="2" fill="none"/><path d="M88.3 212.7 L97.1 200.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M83.9 205.0 L69.1 206.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M80.6 199.3 L89.4 187.3" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 226.0 Q92.8 197.6 119.0 186.2 Q122.2 214.6 96.0 226.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 L117.2 189.3" stroke="#fff" stroke-width="2" fill="none"/><path d="M104.0 212.1 L118.8 213.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M108.7 204.1 L99.9 192.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M112.1 198.1 L126.9 199.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 226.0 Q109.6 204.8 133.6 212.3 Q120.0 233.5 96.0 226.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 L130.6 213.4" stroke="#fff" stroke-width="2" fill="none"/><path d="M109.2 221.2 L119.0 230.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M116.7 218.5 L118.1 204.9" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M122.3 216.4 L132.1 225.9" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 226.0 Q82.4 207.0 96.0 188.0 Q109.6 207.0 96.0 226.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M96.0 226.0 L96.0 191.0" stroke="#fff" stroke-width="2" fill="none"/><path d="M96.0 212.7 L106.9 206.7" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 205.1 L85.1 199.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M96.0 199.4 L106.9 193.4" stroke="#fff" stroke-width="1.6" fill="none"/>
+    <path d="M302 300 L304 234 L308 234 L310 300 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 Q291.1 257.5 264.7 249.0 Q279.5 225.5 306.0 234.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 L268.0 247.8" stroke="#fff" stroke-width="2" fill="none"/><path d="M291.5 239.3 L281.2 228.5" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M283.3 242.3 L282.3 257.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M277.1 244.5 L266.8 233.8" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M306.0 234.0 Q281.0 237.3 271.4 214.0 Q296.3 210.7 306.0 234.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 L274.1 215.6" stroke="#fff" stroke-width="2" fill="none"/><path d="M293.9 227.0 L294.8 213.4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M286.9 223.0 L275.6 230.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M281.8 220.0 L282.7 206.4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M306.0 234.0 Q289.0 215.4 302.5 194.2 Q319.5 212.7 306.0 234.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 L302.8 197.3" stroke="#fff" stroke-width="2" fill="none"/><path d="M304.8 220.1 L316.5 213.0" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M304.1 212.1 L291.4 207.2" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M303.6 206.1 L315.2 199.1" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M306.0 234.0 Q312.7 206.2 341.2 204.4 Q334.5 232.2 306.0 234.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 L338.4 206.8" stroke="#fff" stroke-width="2" fill="none"/><path d="M318.3 223.7 L331.7 230.2" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M325.4 217.7 L321.2 203.5" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M330.7 213.3 L344.0 219.9" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M306.0 234.0 Q320.4 217.7 339.5 228.1 Q325.1 244.4 306.0 234.0 Z" fill="#000" stroke="#fff" stroke-width="3"/><path d="M306.0 234.0 L336.8 228.6" stroke="#fff" stroke-width="2" fill="none"/><path d="M317.7 231.9 L325.5 241.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M324.4 230.8 L328.4 219.0" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M329.4 229.9 L337.2 239.5" stroke="#fff" stroke-width="1.6" fill="none"/>
+
+    <!-- bridge deck and arch as the bottom strip -->
+    <rect x="60" y="300" width="280" height="10" fill="#000" stroke="#fff" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="4.5">
+      <path d="M95 310 V342 H305 V310"/>
+      <path d="M95 342 Q200 300 305 342"/>
+      <path d="M150 323 V342 M200 316 V342 M250 323 V342" stroke-width="3"/>
+    </g>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

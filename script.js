@@ -1,161 +1,474 @@
-// --- MODAL LOGIC (Only runs if modal exists) ---
-const modal = document.getElementById('imageModal');
+// --- IMAGE LIGHTBOX ---
+// Built here (not in the HTML) on every page with project images. Click or
+// tap an image to view it large:
+//   close     x button, Esc, or a click/tap on the background
+//   browse    < > buttons, arrow keys, or swipe left/right on touch screens
+//   zoom      mouse wheel or pinch (towards the cursor/fingers), double-click
+//             or double-tap to zoom in/out; drag to move around
+// A counter (3 / 7) and the image's alt text are shown underneath.
+const modal = (function () {
+    const images = Array.from(document.querySelectorAll('.image-grid img'));
+    if (!images.length) return null;
 
-if (modal) {
-    const images = document.querySelectorAll('.image-grid img');
-    const modalImage = document.getElementById('modalImage');
-    const modalAltText = document.getElementById('modalAltText');
-    const leftArrow = document.querySelector('.left-arrow');
-    const rightArrow = document.querySelector('.right-arrow');
+    const box = document.createElement('div');
+    box.className = 'modal';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Afbeelding vergroot');
+    box.innerHTML =
+        '<button type="button" class="modal-close" aria-label="Sluiten">x</button>' +
+        '<button type="button" class="arrow left-arrow" aria-label="Vorige afbeelding">&lt;</button>' +
+        '<button type="button" class="arrow right-arrow" aria-label="Volgende afbeelding">&gt;</button>' +
+        '<img class="modal-content" alt="">' +
+        '<div class="modal-footer">' +
+            '<div class="modal-alt-text"></div>' +
+            '<div class="modal-counter" aria-live="polite"></div>' +
+        '</div>';
+    document.body.appendChild(box);
 
-    let currentIndex = 0;
+    const img = box.querySelector('.modal-content');
+    const caption = box.querySelector('.modal-alt-text');
+    const counter = box.querySelector('.modal-counter');
+    const closeBtn = box.querySelector('.modal-close');
+    const prevBtn = box.querySelector('.left-arrow');
+    const nextBtn = box.querySelector('.right-arrow');
+    const buttons = [closeBtn, prevBtn, nextBtn];
+    if (images.length < 2) box.classList.add('single');
 
-    // Variables for Zoom and Pan
-    let scale = 1;
-    let pointX = 0;
-    let pointY = 0;
-    let startX = 0;
-    let startY = 0;
-    let isDragging = false;
+    const MIN_SCALE = 0.4;   // zoom out to 40% of the fitted size
+    const MAX_SCALE = 5;
+    let index = 0;
+    let scale = 1, x = 0, y = 0;   // zoom and pan of the large image
+    let lastFocus = null;
 
-    function isMobile() {
-        return window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches;
-    }
-
-    function setTransform() {
-        modalImage.style.transform = `translate(-50%, -50%) translate(${pointX}px, ${pointY}px) scale(${scale})`;
+    // --- Showing images ---
+    function apply() {
+        img.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+        img.classList.toggle('zoomed', scale > 1);
     }
 
     function resetZoom() {
-        scale = 1;
-        pointX = 0;
-        pointY = 0;
-        isDragging = false;
-        setTransform();
+        scale = 1; x = 0; y = 0;
+        apply();
     }
 
-    function openModal(index) {
-        currentIndex = index;
-        modalImage.src = images[currentIndex].src;
-        modalAltText.textContent = images[currentIndex].alt;
+    // Zoom to newScale keeping the point under (cx, cy) in place
+    function zoomAt(cx, cy, newScale) {
+        newScale = Math.min(Math.max(newScale, MIN_SCALE), MAX_SCALE);
+        const k = newScale / scale;
+        x -= (cx - window.innerWidth / 2 - x) * (k - 1);
+        y -= (cy - window.innerHeight / 2 - y) * (k - 1);
+        scale = newScale;
+        if (scale <= 1) { x = 0; y = 0; }   // not enlarged: keep it centred
+        apply();
+    }
+
+    function show(i) {
+        index = (i + images.length) % images.length;
+        const source = images[index];
+        img.src = source.currentSrc || source.src;
+        img.alt = source.alt;
+        img.classList.toggle('blend', source.classList.contains('blend'));
+        caption.textContent = source.alt;
+        counter.textContent = images.length > 1 ? `${index + 1} / ${images.length}` : '';
         resetZoom();
-        modal.style.display = 'block';
+        // Fetch the neighbours now so browsing feels instant
+        [index + 1, index - 1].forEach(n => {
+            const s = images[(n + images.length) % images.length];
+            if (!s.complete) new Image().src = s.currentSrc || s.src;
+        });
     }
 
-    function closeModal() {
-        modal.style.display = 'none';
+    function isOpen() {
+        return box.classList.contains('open');
+    }
+
+    function open(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        // Lock the page behind; pad for the vanished scrollbar so nothing shifts
+        const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.setProperty('--scrollbar', scrollbar + 'px');
+        document.documentElement.classList.add('modal-open');
+        box.classList.add('open');
+        closeBtn.focus({ preventScroll: true });
+    }
+
+    function close() {
+        box.classList.remove('open');
+        document.documentElement.classList.remove('modal-open');
         resetZoom();
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
 
-    function nextImage() {
-        resetZoom();
-        currentIndex = (currentIndex + 1) % images.length;
-        modalImage.src = images[currentIndex].src;
-        modalAltText.textContent = images[currentIndex].alt;
-    }
+    const next = () => show(index + 1);
+    const prev = () => show(index - 1);
 
-    function prevImage() {
-        resetZoom();
-        currentIndex = (currentIndex - 1 + images.length) % images.length;
-        modalImage.src = images[currentIndex].src;
-        modalAltText.textContent = images[currentIndex].alt;
-    }
-
-    // Add event listeners for images
-    if (!isMobile()) {
-        images.forEach((image, index) => {
-            image.addEventListener('click', () => openModal(index));
-        });
-
-        modalImage.addEventListener('wheel', (e) => {
-            e.preventDefault();
-            const delta = e.deltaY > 0 ? -0.1 : 0.1;
-            scale += delta;
-            scale = Math.min(Math.max(1, scale), 5);
-            setTransform();
-        });
-
-         modalImage.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            // REMOVED: if (scale > 1) { ... }
-            isDragging = true;
-            startX = e.clientX - pointX;
-            startY = e.clientY - pointY;
-            modalImage.style.cursor = 'grabbing';
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            pointX = e.clientX - startX;
-            pointY = e.clientY - startY;
-            setTransform();
-        });
-
-        window.addEventListener('mouseup', () => {
-            isDragging = false;
-            modalImage.style.cursor = 'grab';
-        });
-    }
-
-    // Navigation arrows (Check if they exist first)
-    if (leftArrow) leftArrow.addEventListener('click', prevImage);
-    if (rightArrow) rightArrow.addEventListener('click', nextImage);
-
-    // Close modal on outside click
-    window.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            closeModal();
+    // --- Opening: click, or Enter/Space when an image has keyboard focus ---
+    images.forEach((image, i) => {
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        if (!image.getAttribute('aria-label')) {
+            image.setAttribute('aria-label', (image.alt ? image.alt + ' – ' : '') + 'vergroot afbeelding');
         }
+        image.addEventListener('click', () => open(i));
+        image.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+        });
     });
-}
 
-// --- LANGUAGE TOGGLE LOGIC ---
-const englishBtn = document.getElementById('englishBtn');
-const dutchBtn = document.getElementById('dutchBtn');
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
 
-function changeLanguage(lang) {
-    const elements = document.querySelectorAll('[data-english], [data-dutch]');
-    elements.forEach(element => {
-        if (lang === 'english') {
-            element.textContent = element.getAttribute('data-english');
-        } else if (lang === 'dutch') {
-            element.textContent = element.getAttribute('data-dutch');
+    // --- Keyboard ---
+    window.addEventListener('keydown', (e) => {
+        if (!isOpen()) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') next();
+        else if (e.key === 'ArrowLeft') prev();
+        else if (e.key === 'Tab') {
+            // Keep focus inside the lightbox
+            const focusable = buttons.filter(b => b.offsetParent !== null);
+            const at = focusable.indexOf(document.activeElement);
+            const to = e.shiftKey ? at - 1 : at + 1;
+            e.preventDefault();
+            focusable[(to + focusable.length) % focusable.length].focus();
         }
     });
 
-    localStorage.setItem('language', lang);
-    if (englishBtn) englishBtn.classList.toggle('active', lang === 'english');
-    if (dutchBtn) dutchBtn.classList.toggle('active', lang === 'dutch');
-}
+    // --- Mouse wheel zoom ---
+    box.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomAt(e.clientX, e.clientY, scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+    }, { passive: false });
 
-if (englishBtn && dutchBtn) {
-    englishBtn.addEventListener('click', () => changeLanguage('english'));
-    dutchBtn.addEventListener('click', () => changeLanguage('dutch'));
-}
+    // --- Drag, swipe and pinch (mouse and touch, via pointer events) ---
+    const pointers = new Map();   // pointerId -> {x, y}
+    let moved = false;            // a drag happened: don't treat it as a click
+    let travel = 0;               // distance moved since the press
+    let downTarget = null;        // where the press started (pointer capture
+                                  // retargets the later events to the box)
+    let swipeX = 0;               // horizontal finger travel at scale 1
+    let pinchDist = 0;
+    let lastTap = 0;
 
-window.addEventListener('load', () => {
-    const savedLanguage = localStorage.getItem('language') || 'english';
-    changeLanguage(savedLanguage);
-});
+    const midpoint = () => {
+        const [a, b] = Array.from(pointers.values());
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
 
-// --- NAV NAME ON SCROLL ---
-// Fades the name in the nav bar in/out (see .nav-name in styles.css)
-window.addEventListener('scroll', () => {
+    // Stop the browser's own "drag the picture out" behaviour, so pressing
+    // on the image moves it around instead
+    img.draggable = false;
+    img.addEventListener('dragstart', (e) => e.preventDefault());
+
+    box.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        if (e.pointerType === 'mouse') e.preventDefault();   // no native drag or text selection
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) { moved = false; travel = 0; swipeX = 0; downTarget = e.target; }
+        if (pointers.size === 2) pinchDist = midpoint().d;
+        if (downTarget === img) img.classList.add('dragging');
+        // Keep receiving moves when the pointer leaves the image mid-drag
+        try { box.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+    });
+
+    box.addEventListener('pointermove', (e) => {
+        const p = pointers.get(e.pointerId);
+        if (!p) return;
+        if (pointers.size === 2) {
+            const before = midpoint();
+            p.x = e.clientX; p.y = e.clientY;
+            const after = midpoint();
+            x += after.x - before.x;
+            y += after.y - before.y;
+            zoomAt(after.x, after.y, scale * (after.d / pinchDist));
+            pinchDist = after.d;
+            moved = true;
+            return;
+        }
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        travel += Math.abs(dx) + Math.abs(dy);
+        if (travel > 5) moved = true;
+        if (e.pointerType !== 'mouse' && scale <= 1) {
+            // Swipe: the image follows the finger sideways
+            swipeX += dx;
+            x = swipeX;
+            apply();
+        } else {
+            x += dx; y += dy;
+            apply();
+        }
+    });
+
+    function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.delete(e.pointerId);
+        img.classList.remove('dragging');
+        if (pointers.size === 1) {
+            pinchDist = 0;
+            return;
+        }
+        if (pointers.size > 0) return;
+        if (e.pointerType !== 'mouse' && scale <= 1 && moved) {
+            if (swipeX < -60) next();
+            else if (swipeX > 60) prev();
+            else resetZoom();
+            return;
+        }
+        // Double-tap to zoom (touch)
+        if (e.pointerType !== 'mouse' && !moved && downTarget === img) {
+            const now = Date.now();
+            if (now - lastTap < 300) {
+                zoomAt(e.clientX, e.clientY, scale !== 1 ? 1 : 2.5);
+                lastTap = 0;
+                moved = true;   // not a click-to-close
+            } else {
+                lastTap = now;
+            }
+        }
+    }
+    box.addEventListener('pointerup', endPointer);
+    box.addEventListener('pointercancel', endPointer);
+
+    // Double-click to zoom (mouse)
+    img.addEventListener('dblclick', (e) => {
+        zoomAt(e.clientX, e.clientY, scale !== 1 ? 1 : 2.5);
+    });
+
+    // A click (or tap) on the background closes, unless it ended a drag
+    box.addEventListener('click', (e) => {
+        if (moved) { moved = false; return; }
+        if (e.target.closest('button')) return;
+        if (downTarget !== img) close();
+    });
+
+    return box;
+})();
+
+// --- SMOOTH (INERTIA) WHEEL SCROLLING ---
+// Mouse-wheel steps glide to their destination instead of jumping. Only for
+// real mouse wheels: touchpads and touchscreens already scroll smoothly and
+// are left alone, and visitors who prefer reduced motion keep native scrolling.
+// Anchor jumps are handled by `scroll-behavior: smooth` in styles.css.
+(function () {
+    const fineMouse = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fineMouse || reducedMotion) return;
+
+    const EASE = 13;          // higher = snappier/shorter glide, lower = floatier
+    const MAX_LEAD = 1.2;     // target can run at most this many screens ahead
+    let target = window.scrollY;
+    let current = window.scrollY;
+    let lastSet = window.scrollY;
+    let animating = false;
+    let lastTime = 0;
+
+    const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+
+    function stop() {
+        animating = false;
+        target = current = lastSet = window.scrollY;
+    }
+
+    function frame(now) {
+        if (!animating) return;
+        // rAF timestamps can be a little older than the wheel event; clamp so
+        // the first step never runs backwards
+        const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+        lastTime = now;
+        current += (target - current) * (1 - Math.exp(-EASE * dt));
+        if (Math.abs(target - current) < 0.5) current = target;
+        // 'instant' overrides the CSS smooth behaviour for each tiny step
+        window.scrollTo({ top: current, behavior: 'instant' });
+        lastSet = window.scrollY;
+        if (current === target) animating = false;
+        else requestAnimationFrame(frame);
+    }
+
+    // Touchpads send many small or fractional steps (Chrome/Safari also report
+    // wheelDeltaY = -3 * deltaY for them); a mouse wheel sends big whole notches.
+    function isTrackpad(e) {
+        if (e.deltaMode !== 0) return false;                        // line/page steps: a wheel
+        if (e.wheelDeltaY && e.wheelDeltaY === -3 * e.deltaY) return true;
+        if (!Number.isInteger(e.deltaY)) return true;
+        return Math.abs(e.deltaY) < 50;
+    }
+
+    // Leave the wheel alone where something else should handle it.
+    function shouldIgnore(e) {
+        if (e.ctrlKey || e.defaultPrevented) return true;                  // pinch / zoom, or handled already
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return true;         // horizontal scroll
+        if (modal && modal.classList.contains('open')) return true;       // image lightbox open
+        if (isTrackpad(e)) return true;                                   // touchpad: native is smoother
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) {
+            const oy = getComputedStyle(el).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) return true;
+        }
+        return false;
+    }
+
+    window.addEventListener('wheel', (e) => {
+        if (shouldIgnore(e)) {
+            if (animating) stop();   // hand over without a tug-of-war
+            return;
+        }
+        e.preventDefault();
+
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 16;                      // lines
+        else if (e.deltaMode === 2) delta *= window.innerHeight; // pages
+
+        if (!animating) {
+            current = target = lastSet = window.scrollY;
+            lastTime = performance.now();
+            animating = true;
+            requestAnimationFrame(frame);
+        }
+        const lead = window.innerHeight * MAX_LEAD;
+        target = Math.max(0, Math.min(target + delta, maxScroll(), current + lead));
+        target = Math.max(target, current - lead);
+    }, { passive: false });
+
+    // Something else moved the page (find-in-page, a script, the scrollbar):
+    // stop gliding instead of pulling it back
+    window.addEventListener('scroll', () => {
+        if (animating && Math.abs(window.scrollY - lastSet) > 3) stop();
+    }, { passive: true });
+
+    // Keyboard, scrollbar dragging and anchor links take over immediately.
+    window.addEventListener('keydown', stop);
+    window.addEventListener('pointerdown', stop);
+    window.addEventListener('resize', () => { if (!animating) stop(); });
+})();
+
+// --- BACK TO TOP ARROW ---
+// A ^ in the bottom-right corner on every page. It fades in once the page
+// is scrolled (body.scrolled, set below) and glides back to the top.
+(function () {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'to-top';
+    button.setAttribute('aria-label', 'Terug naar boven');
+    button.textContent = '^';
+    button.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        button.blur(); // don't leave the focus ring behind once it fades out
+    });
+    document.body.appendChild(button);
+})();
+
+// --- NAV EDGE ON SCROLL ---
+// Sets --edge (0 → 1 over the first 30px) for the grainy fade under the nav
+function updateNavOnScroll() {
     document.body.classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
+    document.body.style.setProperty('--edge', Math.min(window.scrollY / 30, 1).toFixed(3));
+}
+window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+updateNavOnScroll(); // Correct state when the page loads already scrolled
 
-// --- RESTORE HASH SCROLL AFTER IMAGES LOAD ---
-// The project images have no fixed dimensions, so at first paint the anchor
-// target sits near the top. The browser jumps there before the images load and
-// push everything down, leaving the page stranded at the top. Re-scroll once
-// everything has settled so reloading a URL like /#contact lands correctly.
-window.addEventListener('load', () => {
-    if (location.hash) {
-        const target = document.querySelector(location.hash);
-        if (target) target.scrollIntoView();
+// --- FADE IMAGES IN ONCE LOADED ---
+// Images stay hidden until fully downloaded, then fade in (.loaded in
+// styles.css), so nothing appears half-drawn. Failed images are released
+// too, so their alt text isn't stuck invisible.
+document.querySelectorAll('.image-grid img, .about-photo').forEach(img => {
+    const show = () => img.classList.add('loaded');
+    if (img.complete) show();
+    else {
+        img.addEventListener('load', show, { once: true });
+        img.addEventListener('error', show, { once: true });
     }
 });
+
+// --- ACTIVE PROJECT CARD ON TOUCH SCREENS ---
+// Phones can't hover, so the stamp card closest to the middle of the screen
+// gets .is-active: it lights up and shows its name, like hovering on desktop.
+(function () {
+    const cards = document.querySelectorAll('.card-stamp');
+    if (!cards.length) return;
+    const touchLayout = window.matchMedia('(hover: none), (max-width: 768px)');
+    let active = null;
+    let queued = false;
+
+    function setActive(card) {
+        if (card === active) return;
+        if (active) active.classList.remove('is-active');
+        if (card) card.classList.add('is-active');
+        active = card;
+    }
+
+    function update() {
+        queued = false;
+        if (!touchLayout.matches) { setActive(null); return; }
+        const middle = window.innerHeight / 2;
+        let best = null;
+        let bestDist = Infinity;
+        cards.forEach(card => {
+            const r = card.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return; // off screen
+            const dist = Math.abs(r.top + r.height / 2 - middle);
+            if (dist < bestDist) { bestDist = dist; best = card; }
+        });
+        setActive(best);
+    }
+
+    function queue() {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+    }
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    touchLayout.addEventListener('change', queue);
+    update();
+})();
+
+// --- ACTIVE NAV LINK ---
+// The nav link for the section you're in stays green (.active):
+//   Over mij   on the about page
+//   Projecten  on the homepage and on every project page
+//   Contact    after clicking it, until the contact section is scrolled
+//              out of view again (Projecten / Over mij take back over then)
+(function () {
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+    const link = (part) => nav.querySelector(`a[href*="${part}"]`);
+    const aboutLink = link('about');
+    const projectsLink = link('projects');
+    const contactLink = link('contact');
+    const section = document.getElementById('contact');
+
+    const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    // Homepage (project grid) and project pages (prev/next links) count as
+    // Projecten; anything else, like the 404 page, has no green link
+    const onProjects = document.querySelector('.projects-grid, .project-nav');
+    const pageLink = path === '/about' ? aboutLink : (onProjects ? projectsLink : null);
+
+    function setActive(a) {
+        [aboutLink, projectsLink, contactLink].forEach(l => {
+            if (!l) return;
+            l.classList.toggle('active', l === a);
+            if (l === a) l.setAttribute('aria-current', l === contactLink ? 'location' : 'page');
+            else l.removeAttribute('aria-current');
+        });
+    }
+    setActive(pageLink);
+
+    if (!contactLink || !section) return;
+    let contactActive = false;
+    contactLink.addEventListener('click', () => {
+        contactActive = true;
+        setActive(contactLink);
+    });
+    // Hand the green back once the contact section has left the screen
+    new IntersectionObserver((entries) => {
+        if (contactActive && !entries[0].isIntersecting) {
+            contactActive = false;
+            setActive(pageLink);
+        }
+    }).observe(section);
+})();
 
 // --- CONTACT BUTTON FLASH ANIMATION ---
 const contactNavLink = document.querySelector('nav a[href*="contact"]');
@@ -249,7 +562,7 @@ if (soundVideos.length > 0) {
 
     function setButtonState(video, button) {
         button.innerHTML = video.muted ? ICON_SOUND_OFF : ICON_SOUND_ON;
-        button.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+        button.setAttribute('aria-label', video.muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
     }
 
     function unmute(video) {
@@ -368,70 +681,4 @@ if (soundVideos.length > 0) {
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) playAll();
     });
-}
-
-
-// Add Keyboard Navigation
-window.addEventListener('keydown', (e) => {
-    // Only trigger if the modal is currently visible
-    if (modal.style.display === 'block') {
-        if (e.key === 'ArrowRight') {
-            nextImage();
-        } else if (e.key === 'ArrowLeft') {
-            prevImage();
-        } else if (e.key === 'Escape') {
-            closeModal();
-        }
-    }
-});
-
-// --- PROJECT HIGHLIGHT (index page) ---
-// Large image above the cards that crossfades through the projects every
-// ~2 seconds; clicking it opens the project currently shown.
-const highlightEl = document.getElementById('projectHighlight');
-if (highlightEl) {
-    const highlightProjects = [
-        { img: 'images/thee/t1.avif', title: 'ZULLEN WE EVEN THEE DRINKEN?', url: '/thee' },
-        { img: 'images/placeholders/p2.avif', title: 'PYRAMID PARK',                 url: '/pyramidpark' },
-        { img: 'images/fenix/f1.avif', title: 'ISE FENIX PROJECT',                    url: '/fenix' },
-        { img: 'images/placeholders/p4.avif', title: 'HET NIETJE',                   url: '/nietje' },
-        { img: 'images/arcadia/a1.avif', title: 'ARCADIA',                      url: '/arcadia' },
-        { img: 'images/placeholders/p6.avif', title: 'LANDMARKS WESTERPARK',         url: '/westerpark' },
-        { img: 'images/placeholders/p7.avif', title: 'GREEN STREAMS',                url: '/greenstreams' },
-        { img: 'images/pachamama/p7.avif', title: 'PACHAMAMA',                    url: '/pachamama' }
-    ];
-
-    const imgA = document.getElementById('highlightImgA');
-    const imgB = document.getElementById('highlightImgB');
-    const highlightText = document.getElementById('highlightText');
-
-    let currentProject = Math.floor(Math.random() * highlightProjects.length);
-    let frontImg = imgA;   // The image currently visible
-    let backImg = imgB;    // The hidden buffer that receives the next image
-
-    frontImg.src = highlightProjects[currentProject].img;
-    highlightText.textContent = highlightProjects[currentProject].title;
-
-    highlightEl.addEventListener('click', () => {
-        window.location.href = highlightProjects[currentProject].url;
-    });
-
-    setInterval(() => {
-        // Pick a random project different from the one on screen
-        let next;
-        do {
-            next = Math.floor(Math.random() * highlightProjects.length);
-        } while (next === currentProject);
-
-        // Load the next image into the hidden buffer, then crossfade
-        backImg.src = highlightProjects[next].img;
-        backImg.classList.add('active');
-        frontImg.classList.remove('active');
-
-        currentProject = next;
-        highlightText.textContent = highlightProjects[next].title;
-
-        // Swap roles for the next cycle
-        [frontImg, backImg] = [backImg, frontImg];
-    }, 3000);
 }

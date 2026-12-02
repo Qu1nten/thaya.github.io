@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Pachamama stamp: planting plan with the central pergola, trees breaking out, and a woven Bolivian textile band -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block: the planted plot -->
+    <rect x="100" y="100" width="200" height="190" fill="#fff"/>
+
+    <!-- scattered planting -->
+    <g fill="#000"><ellipse cx="279.9" cy="189.0" rx="6.0" ry="4.9" transform="rotate(33 279.9 189.0)"/><ellipse cx="255.5" cy="124.4" rx="5.0" ry="3.2" transform="rotate(146 255.5 124.4)"/><ellipse cx="237.0" cy="115.3" rx="8.4" ry="7.9" transform="rotate(118 237.0 115.3)"/><ellipse cx="110.8" cy="199.9" rx="3.8" ry="2.5" transform="rotate(44 110.8 199.9)"/><ellipse cx="113.6" cy="188.7" rx="5.7" ry="5.1" transform="rotate(93 113.6 188.7)"/><ellipse cx="159.7" cy="281.6" rx="8.5" ry="7.6" transform="rotate(127 159.7 281.6)"/><ellipse cx="161.8" cy="120.2" rx="7.3" ry="5.4" transform="rotate(152 161.8 120.2)"/><ellipse cx="179.9" cy="274.7" rx="7.7" ry="4.6" transform="rotate(38 179.9 274.7)"/><ellipse cx="277.3" cy="189.8" rx="8.4" ry="6.2" transform="rotate(13 277.3 189.8)"/><ellipse cx="158.2" cy="123.2" rx="5.2" ry="4.8" transform="rotate(136 158.2 123.2)"/><ellipse cx="129.9" cy="150.9" rx="4.0" ry="2.5" transform="rotate(143 129.9 150.9)"/><ellipse cx="141.0" cy="205.3" rx="5.7" ry="3.8" transform="rotate(132 141.0 205.3)"/><ellipse cx="132.4" cy="220.0" rx="4.1" ry="3.1" transform="rotate(38 132.4 220.0)"/><ellipse cx="158.2" cy="276.9" rx="7.5" ry="5.3" transform="rotate(159 158.2 276.9)"/><ellipse cx="266.9" cy="219.7" rx="4.0" ry="3.8" transform="rotate(38 266.9 219.7)"/><ellipse cx="156.0" cy="242.4" rx="5.1" ry="3.6" transform="rotate(13 156.0 242.4)"/><ellipse cx="124.8" cy="209.4" rx="4.7" ry="3.8" transform="rotate(67 124.8 209.4)"/><ellipse cx="192.3" cy="274.9" rx="5.9" ry="4.7" transform="rotate(156 192.3 274.9)"/><ellipse cx="142.0" cy="134.8" rx="8.0" ry="7.1" transform="rotate(45 142.0 134.8)"/><ellipse cx="143.3" cy="236.7" rx="8.2" ry="5.5" transform="rotate(171 143.3 236.7)"/><ellipse cx="272.1" cy="213.0" rx="5.6" ry="3.6" transform="rotate(7 272.1 213.0)"/><ellipse cx="287.1" cy="149.5" rx="7.0" ry="4.8" transform="rotate(148 287.1 149.5)"/><ellipse cx="140.6" cy="233.3" rx="3.8" ry="2.6" transform="rotate(101 140.6 233.3)"/><ellipse cx="266.5" cy="214.9" rx="4.9" ry="4.5" transform="rotate(37 266.5 214.9)"/><ellipse cx="111.1" cy="154.8" rx="5.7" ry="3.6" transform="rotate(32 111.1 154.8)"/><ellipse cx="132.5" cy="171.0" rx="8.0" ry="7.5" transform="rotate(118 132.5 171.0)"/><ellipse cx="134.1" cy="114.1" rx="3.6" ry="3.3" transform="rotate(126 134.1 114.1)"/><ellipse cx="287.1" cy="111.7" rx="6.7" ry="5.1" transform="rotate(131 287.1 111.7)"/><ellipse cx="167.3" cy="281.9" rx="3.9" ry="3.1" transform="rotate(133 167.3 281.9)"/><ellipse cx="275.4" cy="236.3" rx="7.0" ry="6.2" transform="rotate(165 275.4 236.3)"/><ellipse cx="275.6" cy="259.6" rx="5.6" ry="4.9" transform="rotate(155 275.6 259.6)"/><ellipse cx="221.2" cy="122.0" rx="6.7" ry="6.3" transform="rotate(158 221.2 122.0)"/><ellipse cx="189.9" cy="253.9" rx="3.9" ry="3.4" transform="rotate(5 189.9 253.9)"/><ellipse cx="150.8" cy="229.5" rx="6.0" ry="4.9" transform="rotate(166 150.8 229.5)"/><ellipse cx="155.6" cy="110.0" rx="5.0" ry="4.2" transform="rotate(36 155.6 110.0)"/><ellipse cx="139.5" cy="265.6" rx="6.8" ry="5.1" transform="rotate(161 139.5 265.6)"/><ellipse cx="257.9" cy="267.1" rx="7.9" ry="5.8" transform="rotate(105 257.9 267.1)"/><ellipse cx="166.9" cy="131.7" rx="6.0" ry="5.3" transform="rotate(153 166.9 131.7)"/><ellipse cx="240.3" cy="273.3" rx="4.9" ry="3.2" transform="rotate(81 240.3 273.3)"/><ellipse cx="159.2" cy="145.2" rx="5.6" ry="4.6" transform="rotate(89 159.2 145.2)"/><ellipse cx="166.7" cy="254.0" rx="8.4" ry="6.4" transform="rotate(13 166.7 254.0)"/><ellipse cx="113.9" cy="259.9" rx="3.7" ry="3.1" transform="rotate(103 113.9 259.9)"/><ellipse cx="165.5" cy="245.7" rx="3.6" ry="2.3" transform="rotate(82 165.5 245.7)"/><ellipse cx="112.6" cy="252.4" rx="4.7" ry="3.0" transform="rotate(8 112.6 252.4)"/><ellipse cx="258.2" cy="274.8" rx="6.9" ry="4.6" transform="rotate(86 258.2 274.8)"/><ellipse cx="141.2" cy="109.9" rx="5.9" ry="5.0" transform="rotate(32 141.2 109.9)"/></g>
+
+    <!-- central pergola: four ladder arms round a ring -->
+    <rect x="146" y="134" width="116" height="116" fill="#fff"/>
+    <path d="M183.0 140 V244 M195.0 140 V244 M183.0 140 H195.0 M183.0 148 H195.0 M183.0 156 H195.0 M183.0 164 H195.0 M183.0 172 H195.0 M183.0 180 H195.0 M183.0 188 H195.0 M183.0 196 H195.0 M183.0 204 H195.0 M183.0 212 H195.0 M183.0 220 H195.0 M183.0 228 H195.0 M183.0 236 H195.0 M183.0 244 H195.0 M213.0 140 V244 M225.0 140 V244 M213.0 140 H225.0 M213.0 148 H225.0 M213.0 156 H225.0 M213.0 164 H225.0 M213.0 172 H225.0 M213.0 180 H225.0 M213.0 188 H225.0 M213.0 196 H225.0 M213.0 204 H225.0 M213.0 212 H225.0 M213.0 220 H225.0 M213.0 228 H225.0 M213.0 236 H225.0 M213.0 244 H225.0 M152 171.0 H256 M152 183.0 H256 M152 171.0 V183.0 M160 171.0 V183.0 M168 171.0 V183.0 M176 171.0 V183.0 M184 171.0 V183.0 M192 171.0 V183.0 M200 171.0 V183.0 M208 171.0 V183.0 M216 171.0 V183.0 M224 171.0 V183.0 M232 171.0 V183.0 M240 171.0 V183.0 M248 171.0 V183.0 M256 171.0 V183.0 M152 201.0 H256 M152 213.0 H256 M152 201.0 V213.0 M160 201.0 V213.0 M168 201.0 V213.0 M176 201.0 V213.0 M184 201.0 V213.0 M192 201.0 V213.0 M200 201.0 V213.0 M208 201.0 V213.0 M216 201.0 V213.0 M224 201.0 V213.0 M232 201.0 V213.0 M240 201.0 V213.0 M248 201.0 V213.0 M256 201.0 V213.0 " fill="none" stroke="#000" stroke-width="2.8"/>
+    <circle cx="204" cy="192" r="20" fill="#fff" stroke="#000" stroke-width="6"/>
+
+    <!-- trees, several breaking out past the edges -->
+    <circle cx="298" cy="104" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle cx="298" cy="104" r="30" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="298" cy="104" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+    <circle cx="104" cy="178" r="22" fill="none" stroke="#fff" stroke-width="7"/><circle cx="104" cy="178" r="22" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="104" cy="178" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+    <circle cx="150" cy="112" r="17" fill="none" stroke="#fff" stroke-width="7"/><circle cx="150" cy="112" r="17" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="150" cy="112" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+    <circle cx="128" cy="270" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="128" cy="270" r="19" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="128" cy="270" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+    <circle cx="262" cy="264" r="16" fill="none" stroke="#fff" stroke-width="7"/><circle cx="262" cy="264" r="16" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="262" cy="264" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+    <circle cx="66" cy="120" r="17" fill="none" stroke="#fff" stroke-width="7"/><circle cx="66" cy="120" r="17" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="66" cy="120" r="3.2" fill="#000" stroke="#fff" stroke-width="2"/>
+
+    <!-- path edges curving past on both sides -->
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6">
+      <path d="M40 92 C70 150 60 220 74 296"/>
+      <path d="M318 150 C330 200 326 250 334 300"/>
+    </g>
+
+    <!-- woven textile band instead of ground lines -->
+    <g fill="none" stroke="#fff" stroke-width="3.5">
+      <path d="M100 290 V340 H300 V290"/>
+      <path d="M100 302 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8"/><path d="M100 330 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8"/>
+    </g>
+    <path d="M120 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M140 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M160 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M180 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M200 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M220 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M240 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M260 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/><path d="M280 308 l7 8 l-7 8 l-7 -8 z" fill="#fff"/>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

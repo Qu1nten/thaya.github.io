@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All pages of the site, for search engines. Add a line when a page is added. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://callisaya.nl/</loc></url>
+    <url><loc>https://callisaya.nl/about</loc></url>
+    <url><loc>https://callisaya.nl/pyramidpark</loc></url>
+    <url><loc>https://callisaya.nl/fenix</loc></url>
+    <url><loc>https://callisaya.nl/thee</loc></url>
+    <url><loc>https://callisaya.nl/nietje</loc></url>
+    <url><loc>https://callisaya.nl/arcadia</loc></url>
+    <url><loc>https://callisaya.nl/westerpark</loc></url>
+    <url><loc>https://callisaya.nl/greenstreams</loc></url>
+    <url><loc>https://callisaya.nl/pachamama</loc></url>
+</urlset>

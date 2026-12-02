@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hand-printed stamp: solid block with the icon cut out, wobbly edges + ink grain -->
+  <defs>
+  <filter id="ink" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="1" seed="2" result="fine"/>
+    <feDisplacementMap in="warped" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="wobbly"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="7" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 4.05" result="speck"/>
+    <feComposite in="wobbly" in2="speck" operator="in"/>
+  </filter>
+  <mask id="cut">
+    <rect width="100" height="100" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="25" y="25" width="50" height="50" rx="15" stroke-width="7"/>
+      <circle cx="50" cy="50" r="11.5" stroke-width="7"/>
+      <circle cx="64.5" cy="35.5" r="4" fill="#000" stroke="none"/>
+    </g>
+  </mask>
+  </defs>
+  <g filter="url(#ink)">
+    <path d="M11 13 Q30 9 50 11 T89 10 Q92 30 90 50 T91 89 Q70 92 50 90 T10 90 Q8 70 10 50 T11 13 Z" fill="#000" mask="url(#cut)"/>
+  </g>
+</svg>

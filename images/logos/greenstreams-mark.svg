@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Green Streams stamp: rain on green roofs, a drainpipe into the wadi, and the canal with its wooden deck -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block: the street section -->
+    <rect x="98" y="112" width="204" height="188" fill="#fff"/>
+
+    <!-- water in the canal, running out past the left edge -->
+    <g fill="none" stroke="#000" stroke-width="3">
+      <path d="M102 272 q8 -5 16 0 t16 0 t16 0 t16 0"/>
+      <path d="M102 286 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="3.5">
+      <path d="M44 272 q8 -5 16 0 t16 0 t16 0"/>
+      <path d="M52 286 q8 -5 16 0 t16 0 t16 0"/>
+      <path d="M40 300 H98"/>
+    </g>
+
+    <!-- ground line dipping into a wadi -->
+    <path d="M170 254 C180 254 186 268 200 268 C214 268 220 254 232 254 H302" fill="none" stroke="#000" stroke-width="4"/>
+    <path d="M178 258 q4 -8 6 0 M196 266 q4 -8 6 0 M212 262 q4 -8 6 0" fill="none" stroke="#000" stroke-width="2.4"/>
+
+    <!-- building: facade, floors, and a climbing plant -->
+    <g fill="none" stroke="#000" stroke-width="4">
+      <path d="M244 118 V254"/><path d="M244 162 H302 M244 208 H302"/><path d="M176 208 H244"/>
+    </g>
+    <path d="M250 254 q6 -10 0 -20 t0 -20 t0 -20 t0 -20 t0 -20 t0 -20" fill="none" stroke="#000" stroke-width="2.4"/>
+    <path d="M180 206 l-3 -7.2 M180 206 l1 -9 M180 206 l4 -6.3 M186 206 l-3 -7.2 M186 206 l1 -9 M186 206 l4 -6.3 M192 206 l-3 -7.2 M192 206 l1 -9 M192 206 l4 -6.3 M198 206 l-3 -7.2 M198 206 l1 -9 M198 206 l4 -6.3 M204 206 l-3 -7.2 M204 206 l1 -9 M204 206 l4 -6.3 M210 206 l-3 -7.2 M210 206 l1 -9 M210 206 l4 -6.3 M216 206 l-3 -7.2 M216 206 l1 -9 M216 206 l4 -6.3 M222 206 l-3 -7.2 M222 206 l1 -9 M222 206 l4 -6.3 M228 206 l-3 -7.2 M228 206 l1 -9 M228 206 l4 -6.3 M234 206 l-3 -7.2 M234 206 l1 -9 M234 206 l4 -6.3 M240 206 l-3 -7.2 M240 206 l1 -9 M240 206 l4 -6.3 " fill="none" stroke="#000" stroke-width="2"/>
+    <!-- someone on the floor inside -->
+    <g fill="#000"><circle cx="276" cy="222" r="4"/><path d="M272 228 h8 l1 24 h-3 l-2 -12 l-2 12 h-3 z"/></g>
+
+    <!-- drainpipe from the green roof down into the wadi -->
+    <path d="M180 210 H172 V256" fill="none" stroke="#000" stroke-width="7"/>
+    <path d="M180 210 H172 V256" fill="none" stroke="#fff" stroke-width="2.4"/>
+
+    <!-- wooden deck over the water, breaking out on the left -->
+    <path d="M56 238 L156 222 L156 230 L56 246 Z" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <path d="M110 238 V300 M140 233 V300" stroke="#000" stroke-width="3" fill="none"/>
+    <path d="M72 244 V300" stroke="#fff" stroke-width="3" fill="none"/>
+
+    <!-- top green roof with a water tank, breaking out on the right -->
+    <rect x="230" y="104" width="108" height="10" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <path d="M276 104 V82 Q276 76 282 76 H332 Q338 76 338 82 V104" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <path d="M280 92 q8 -4 16 0 t16 0 t16 0" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <path d="M234 104 l-3 -9.6 M234 104 l1 -12 M234 104 l4 -8.4 M240 104 l-3 -9.6 M240 104 l1 -12 M240 104 l4 -8.4 M246 104 l-3 -9.6 M246 104 l1 -12 M246 104 l4 -8.4 M252 104 l-3 -9.6 M252 104 l1 -12 M252 104 l4 -8.4 M258 104 l-3 -9.6 M258 104 l1 -12 M258 104 l4 -8.4 M264 104 l-3 -9.6 M264 104 l1 -12 M264 104 l4 -8.4 M270 104 l-3 -9.6 M270 104 l1 -12 M270 104 l4 -8.4 " fill="none" stroke="#fff" stroke-width="2.4"/>
+
+    <!-- tree growing out of the wadi, its canopy breaking out of the top -->
+    <path d="M206 266 C204 230 200 190 196 150 M198 200 L176 176 M200 180 L224 160" fill="none" stroke="#000" stroke-width="5"/>
+    <path d="M150 150 C130 152 122 134 132 122 C124 104 140 88 158 94 C164 74 192 70 204 86 C220 74 244 84 242 102 C258 108 256 132 240 138 C240 156 216 162 204 152 C192 166 166 166 158 152 Z" fill="#000" stroke="#fff" stroke-width="4"/>
+
+    <!-- rain falling on the block -->
+    <path d="M112 70 q-6.0 10.0 0 14.0 q6.0 -4.0 0 -14.0 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M262 56 q-6.6 11.0 0 15.4 q6.6 -4.4 0 -15.4 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M290 40 q-5.4 9.0 0 12.6 q5.4 -3.6 0 -12.6 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M318 56 q-6.0 10.0 0 14.0 q6.0 -4.0 0 -14.0 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M240 80 q-5.4 9.0 0 12.6 q5.4 -3.6 0 -12.6 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M110 104 q-4.8 8.0 0 11.2 q4.8 -3.2 0 -11.2 Z" fill="#000" stroke="#fff" stroke-width="2.8"/><path d="M84 88 q-5.4 9.0 0 12.6 q5.4 -3.6 0 -12.6 Z" fill="#000" stroke="#fff" stroke-width="2.8"/>
+
+    <!-- ground band, like the reference's bottom strip -->
+    <g fill="none" stroke="#fff" stroke-width="4.5">
+      <path d="M98 300 V340 H302 V300"/>
+      <path d="M98 320 C140 312 170 326 210 318 S280 312 302 322"/>
+    </g>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

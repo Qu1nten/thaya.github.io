@@ -1,3 +1,25 @@
+/* Body font, hosted with the site (fonts/nunito.woff2, one variable file for
+   weights 400-700) and preloaded in every page's <head>. font-display: block
+   waits for it instead of first showing a fallback font, which would make
+   the text reflow (and the page jump) once Nunito arrives. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Site colours. The greens are dark enough to read on the light grey
+   background (WCAG contrast): --green for large headings and links (3.5:1),
+   --green-text for small green text (4.5:1), --olive for hover / active
+   states (3.2:1). */
+:root {
+    --green: #5b8a3c;
+    --green-text: #4e772d;
+    --olive: #7d8a3f;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -9,7 +31,8 @@ body {
     align-items: center;
     min-height: 100vh;
     background-color: #eeeeee;
-    font-family: Helvetica, sans-serif;
+    font-family: "Nunito", Helvetica, sans-serif;
+    font-weight: 600;
     text-align: center;
     position: relative;
     /* No margin/padding-top: the nav bar must reach the very top and the screen edges */
@@ -22,63 +45,56 @@ nav {
     top: 0;                    /* Stick flush against the top of the screen */
     align-self: stretch;       /* Full-width bar, edge to edge */
     display: flex;
-    justify-content: flex-end; /* Keep the links on the right */
+    justify-content: center;   /* Links centred in the bar, on every screen size */
+    gap: 90px;                 /* Space between the links */
     z-index: 8000;
     background-color: #eeeeee; /* The bar — content disappears behind it when scrolling */
-    padding: 20px ; /* Right inset replaces the old margin-right: 80px */
+    padding: 20px;
     box-sizing: border-box;
-    white-space: nowrap 
+    white-space: nowrap
+}
+
+/* Grainy, stamp-like fade under the bar so content dissolves into it
+   instead of being cut off by a hard line */
+nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 28px;
+    /* Same grainy page background as the bar, faded out by the stamp-like
+       shape of header-edge.svg used as a mask, so the grain carries on
+       seamlessly through the fade */
+    background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
+    -webkit-mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
+            mask: url('/images/icons/header-edge.svg') repeat-x top left / 240px 28px;
+    pointer-events: none;
+    /* 0 at the top of the page, builds up smoothly over the first pixels of
+       scrolling (--edge is set in script.js) so the edge never pops in */
+    opacity: var(--edge, 0);
 }
 
 nav a {
-    margin: 0 25px;
+    margin: 0;
     text-decoration: none;
-    color: #1B211A;
-    font-size: 40px;
+    color: #21221c;
+    font-size: 34px;
     font-weight: bold;
     transition: color 0.3s ease;
-    font-family: Helvetica, sans-serif;
-}
-
-    @media (max-width: 768px) {
-    nav a {
-        margin: 0 12px;
-    }
-}
-
-nav a:hover {
-    color: #9ca763;
-}
-
-/* Name on the left of the nav bar — same font/size as the links (it's a nav a),
-   hidden at the top of the page, fades in once you scroll (see script.js) */
-.nav-name {
-    margin-right: auto;   /* Pushes Work/About/Contact to the right */
-    white-space: nowrap;  /* Never break the name onto two lines */
-    opacity: 0;
-    transition: opacity 0.4s ease, color 0.3s ease; /* Keep the nav links' color fade alongside the fade-in */
-    pointer-events: none; /* Not clickable while invisible */
     font-family: madink, sans-serif;
 }
 
-body.scrolled .nav-name {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* Between 769-950px the 40px name + links don't fit side by side */
-@media (max-width: 950px) {
-    .nav-name { display: none; }
-}
-
-/* Below 768px the links shrink to 20px, so the name fits again */
 @media (max-width: 768px) {
-    .nav-name { display: none; }
+    nav {
+        gap: 32px;
+        padding: 20px 16px;
+    }
 }
 
-/* On very narrow phones even the 20px version collides with the links */
-@media (max-width: 480px) {
-    .nav-name { display: none; }
+nav a:hover,
+nav a.active {          /* The section you're in (set by script.js) */
+    color: var(--olive);
 }
 
 .text-container {
@@ -91,7 +107,7 @@ body.scrolled .nav-name {
 
 h1 {
     font-size: 90px;
-    color: #6a9a47;
+    color: var(--green);
     text-align: left;
     width: 100%;          /* Now fills the 1700px parent container */
     margin-bottom: 10px;
@@ -103,7 +119,7 @@ h1 {
 
     /* Original animations */
     opacity: 0;
-    animation: fadeIn 2s ease-in-out forwards;
+    animation: fadeIn 0.8s ease-out forwards;
     animation-delay: 0s;
 }
 
@@ -111,176 +127,124 @@ h1 {
 p {
     font-size: 20px;
     opacity: 0;
-    animation: fadeIn 2s ease-in-out forwards;
-    animation-delay: 0.2s;
-    color: #1B211A;
+    animation: fadeIn 0.8s ease-out forwards;
+    animation-delay: 0.15s;
+    color: #21221c;
     
 }
 
 
-/* Project highlight — large rotating image above the cards */
-.highlight-container {
-    width: 90%;
-    max-width: 1700px;
-    margin: 0 auto 40px;
-}
-
-.highlight {
-    position: relative;
-    /* Card images fill 96% of their column, so the grid's visible right edge
-       is inset by 4% of one column = 4%/4 of the full row. Match it. */
-    width: calc(100% - (4% / 4));
-    height: 65vh;
-    cursor: pointer;
-    border-radius: 12px;   /* Match the card corners */
-    overflow: hidden;
-    animation: fadeIn 1s ease-in-out both;
-}
-
-/* Two stacked images crossfade; .active is the visible one */
-.highlight-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 1.8s ease;
-}
-
-.highlight-img.active {
-    opacity: 1;
-}
-
-.highlight-text {
-    position: absolute;
-    bottom: 24px;
-    left: 28px;
-    font-size: 24px;
-    color: #eeeeee;
-    font-weight: bold;
-    text-align: left;
-    pointer-events: none;
-    z-index: 2;
-    font-family: madink, sans-serif;
-}
-
-@media (max-width: 768px) {
-    /* Same 10px gutters as the mobile projects grid so edges line up */
-    .highlight-container {
-        padding: 0 10px;
-        box-sizing: border-box;
-    }
-
-    .highlight {
-        width: 100%;   /* Mobile cards are full-width — no right inset */
-        height: 40vh;
-    }
-
-    .highlight-text {
-        font-size: 18px;
-        bottom: 16px;
-        left: 18px;
-    }
-}
-
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
     max-width: 1700px;
     width: 90%;
 }
 
 .card {
+    display: block;
+    text-decoration: none;
     position: relative;
     aspect-ratio: 1 / 1;  /* Square cards regardless of the image's own ratio */
-    border: 0px solid #dddddd00;
     cursor: pointer;
-    /* CHANGED: Use a normal transition so the value drops gradually */
-    transition: z-index 0.5s; 
-    animation: fadeIn 1s ease-in-out both;
+    transition: z-index 0.5s;
+    animation: fadeIn 0.6s ease-out both;
     z-index: 1; 
     font-family: madink, sans-serif;
-
-    
+    font-weight: normal;
 }
 
-.card:nth-child(1) { animation-delay: 0s; }
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.2s; }
-.card:nth-child(4) { animation-delay: 0.3s; }
-.card:nth-child(5) { animation-delay: 0.4s; }
-.card:nth-child(6) { animation-delay: 0.5s; }
-.card:nth-child(7) { animation-delay: 0.6s; }
-.card:nth-child(8) { animation-delay: 0.7s; }
-.card:nth-child(9) { animation-delay: 0.8s; }
-.card:nth-child(10) { animation-delay: 0.9s; }
-.card:nth-child(11) { animation-delay: 1.0s; }
-.card:nth-child(12) { animation-delay: 1.1s; }
-.card:nth-child(13) { animation-delay: 1.2s; }
-.card:nth-child(14) { animation-delay: 1.3s; }
-.card:nth-child(15) { animation-delay: 1.4s; }
-.card:nth-child(16) { animation-delay: 1.5s; }
+.card:nth-child(1) { animation-delay: 0.0s; }
+.card:nth-child(2) { animation-delay: 0.06s; }
+.card:nth-child(3) { animation-delay: 0.12s; }
+.card:nth-child(4) { animation-delay: 0.18s; }
+.card:nth-child(5) { animation-delay: 0.24s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+.card:nth-child(7) { animation-delay: 0.36s; }
+.card:nth-child(8) { animation-delay: 0.42s; }
+.card:nth-child(9) { animation-delay: 0.48s; }
+.card:nth-child(10) { animation-delay: 0.54s; }
+.card:nth-child(11) { animation-delay: 0.6s; }
+.card:nth-child(12) { animation-delay: 0.66s; }
+.card:nth-child(13) { animation-delay: 0.72s; }
+.card:nth-child(14) { animation-delay: 0.78s; }
+.card:nth-child(15) { animation-delay: 0.84s; }
+.card:nth-child(16) { animation-delay: 0.9s; }
 
-
-.card img {
-    width: 96%;
-    height: 96%;
-    display: block;
-    object-fit: cover;    /* Crop non-square images to fill the square card */
-    border-radius: 12px;
-    transition: transform 0.5s ease;
-}
 
 .card:hover {
-    /* CHANGED: Ensure this is significantly higher than the base z-index */
-    z-index: 100;
-    /* CHANGED: Change z-index instantly on hover */
-    transition: z-index 0s; 
+    z-index: 100;          /* Hovered stamp grows over its neighbours */
+    transition: z-index 0s;
 }
 
-.card:hover img {
-    transform: scale(1.05);
-}
-
-.card::before {
-    content: '';
+/* Stamp cards: just the project's stamp logo (see images/logos). On hover
+   the stamp grows a little, turns olive green and the project name appears
+   underneath. */
+.card-logo {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 96%;
-    height: 96%;
-    border-radius: 12px;  /* Match the card image corners */
-    background-color: rgba(229, 229, 230, 0.336);
-    transition: background-color 0.5s ease, transform 0.5s ease;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.card:hover::before {
-    background-color: rgba(0, 123, 255, 0);
-    transform: scale(1.05);
-}
-
-.card-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 42%;
+    left: 48%;            /* Centre of the 96% image area, like the other cards */
+    height: 84%;          /* The SVG has empty margin round the drawing */
+    aspect-ratio: 1 / 1;
     transform: translate(-50%, -50%);
-    font-size: 24px;
-    color: #eeeeee;
-    text-align: center;
-    opacity: 1;
-    font-weight: bold;
-    transition: opacity 0.5s ease;
+    /* The SVG is used as a mask so the ink colour can change on hover */
+    background-color: #4e772d;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+            mask: var(--logo) center / contain no-repeat;
+    transition: transform 0.4s ease, background-color 0.4s ease;
     pointer-events: none;
-    z-index: 2;
 }
 
-.card:hover .card-text {
+.card-stamp:hover .card-logo,
+.card-stamp:focus-visible .card-logo,
+.card-stamp.is-active .card-logo {
+    transform: translate(-50%, -50%) scale(1.08);
+    background-color: var(--olive);   /* Same olive as the hover colour */
+}
+
+.card-name {
+    position: absolute;
+    top: 82%;
+    left: 48%;
+    width: 86%;
+    transform: translate(-50%, -6px);
+    font-size: 22px;
+    color: var(--olive);
+    text-align: center;
     opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+
+/* .is-active: on touch screens (no hover) script.js marks the card nearest
+   the middle of the screen, so it lights up and shows its name like a hover */
+.card-stamp:hover .card-name,
+.card-stamp:focus-visible .card-name,
+.card-stamp.is-active .card-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Cards fill rows of 3 squares. The grid has 6 half-columns and every card
+   spans 2, so a short last row can be centred: 2 left over -> the first
+   starts half a card in, 1 left over -> it sits in the middle column. */
+@media (min-width: 769px) {
+    .projects-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .card {
+        grid-column: span 2;
+    }
+
+    .card:nth-child(3n+1):nth-last-child(2) {
+        grid-column: 2 / span 2;
+    }
+
+    .card:nth-child(3n+1):last-child {
+        grid-column: 3 / span 2;
+    }
 }
 
 
@@ -335,143 +299,249 @@ p {
     max-width: 1000px;
 }
 
+.image-grid-narrow3 {
+    max-width: 600px;
+}
+
+/* Drawings and plans on a white background: let the page colour show through */
+.image-grid img.blend {
+    mix-blend-mode: multiply;
+}
+
 .image-grid img {
     width: 100%;
     height: auto;
+    border-radius: 12px;  /* Same corners as the cards */
     transition: transform 0.3s ease;
-    cursor: pointer;
-    opacity: 0; /* Start invisible */
-    animation: fadeIn 2s ease-in-out both;
-    animation-delay: 0.5s; 
+    cursor: zoom-in;      /* Opens the lightbox (script.js) */
+    /* Hidden until the image has fully downloaded, then faded in (script.js
+       adds .loaded), so pictures never appear half-drawn. The 4s delay is a
+       safety net: if the script doesn't run, images still show up. */
+    animation: fadeIn 0.7s ease-out 4s both;
 }
 
 .image-grid img:hover {
     transform: scale(1.02);
 }
 
+/* Rows mixing image shapes: give each column a width proportional to its
+   image's aspect ratio (width / height), so every image in the row ends up
+   exactly the same height without cropping. Set per row in the HTML:
+   <div class="image-grid match-height" style="--cols: 0.889fr 0.667fr">
+   Mobile stacks the images, so this only applies on desktop. */
+@media (min-width: 769px) {
+    .image-grid.match-height {
+        grid-template-columns: var(--cols);
+    }
+}
+
+/* Keyboard users: show which image has focus (Enter opens the lightbox) */
+.image-grid img:focus-visible {
+    outline: 3px solid #4e772d;
+    outline-offset: 4px;
+}
+
 /* On touch devices (and narrow screens) a tap triggers :hover and makes the
-   enlargement "stick". These devices also don't open the modal (see isMobile()
-   in script.js), so disable the hover zoom and the clickable cursor there. */
+   enlargement "stick", so the hover zoom is off there */
 @media (hover: none), (max-width: 768px) {
     .image-grid img:hover {
         transform: none;
     }
-    .image-grid img {
-        cursor: default;
-    }
 }
 
 
-/* Modal styles */
+/* ------------------------------------------------------------------
+   Image lightbox (built by script.js)
+   ------------------------------------------------------------------ */
+
+/* Page behind the open lightbox doesn't scroll; the padding stands in for
+   the hidden scrollbar so the page doesn't jump sideways */
+html.modal-open {
+    overflow: hidden;
+}
+html.modal-open body {
+    padding-right: var(--scrollbar, 0px);
+}
+
 .modal {
     display: none;
     position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+    z-index: 10000;          /* Above the sticky nav */
+    inset: 0;
     background-color: #eeeeee;
-    overflow: hidden; /* Prevent body scroll bars from appearing */
+    overflow: hidden;
+    touch-action: none;      /* Swipes and pinches are handled in script.js */
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-/* Modal content (image) */
+.modal.open {
+    display: block;
+    animation: fadeIn 0.25s ease-out;
+}
+
+/* The large image. Its transform (zoom and pan) is set by script.js */
 .modal-content {
     display: block;
-    margin: auto;
     max-width: 70%;
-    max-height: 80vh;
+    max-height: 78vh;
     width: auto;
     height: auto;
     position: absolute;
     top: 50%;
     left: 50%;
-    /* Initial transform. JS will update this. */
-    transform: translate(-50%, -50%) scale(1); 
+    transform: translate(-50%, -50%);
     object-fit: contain;
-    
-    /* Important: We removed 'transition' here so the scroll zoom feels instant */
+    border-radius: 12px;
+    cursor: zoom-in;
+    -webkit-user-drag: none;
+}
+
+.modal-content.zoomed {
     cursor: grab;
 }
 
-.modal-content:active {
+.modal-content.dragging {
     cursor: grabbing;
 }
 
-.modal-alt-text {
-    position: absolute;
-    bottom: 5%;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #1B211A;
-    font-size: 20px;
-    text-align: center;
-    padding: 5px 10px;
-    font-family: Helvetica, sans-serif;
-    pointer-events: none; 
+/* Drawings and plans: let the background show through, as on the page */
+.modal-content.blend {
+    mix-blend-mode: multiply;
 }
 
+/* Caption (the image's alt text) with the counter underneath */
+.modal-footer {
+    position: absolute;
+    left: 50%;
+    bottom: 3vh;
+    transform: translateX(-50%);
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: "Nunito", Helvetica, sans-serif;
+    font-weight: 600;
+    color: #21221c;
+    text-align: center;
+    pointer-events: none;
+}
 
-/* Navigation arrows */
+.modal-alt-text {
+    font-size: 20px;
+}
 
+.modal-alt-text:empty {
+    display: none;
+}
+
+.modal-counter {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: #4e772d;
+}
+
+/* Buttons share the look of the back-to-top arrow: hand-drawn font, no box */
+.modal-close,
 .arrow {
+    position: absolute;
+    z-index: 1;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: madink, sans-serif;
+    font-weight: normal;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
     transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.arrow:hover {
-    color: #9ca763; 
-    transform: translateY(-50%) scale(1.2); 
+/* Close: a black x in the top-right corner */
+.modal-close {
+    top: 18px;
+    right: 32px;
+    width: 56px;
+    height: 56px;
+    font-size: 64px;
+    padding-bottom: 10px;    /* Centre the x optically in its button */
+    box-sizing: border-box;
+    color: #21221c;
 }
 
+.modal-close:hover,
+.modal-close:focus-visible {
+    color: var(--olive);
+}
+
+/* Previous / next */
 .arrow {
-    position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    color: #1B211A;
+    color: var(--green);
     font-size: 90px;
-    cursor: pointer;
-    user-select: none;
+}
+
+.arrow:hover,
+.arrow:focus-visible {
+    color: var(--olive);
+    transform: translateY(-50%) scale(1.2);
 }
 
 .left-arrow {
     left: 120px;
-    z-index: 1000;
 }
 
 .right-arrow {
     right: 120px;
-    z-index: 1000;
 }
 
-
-.language-toggle button.active {
-    color: #1B211A;
+.modal-close:focus-visible,
+.arrow:focus-visible {
+    outline: none;           /* The colour change marks focus instead */
 }
 
-
-.language-toggle {
-    display: flex;
-    gap: 10px;
-    margin: 10px 0;
-    opacity: 0;
-    animation: fadeIn 2s ease-in-out forwards;
-    animation-delay: 0.2s;
+/* Only one image on the page: nothing to browse */
+.modal.single .arrow {
+    display: none;
 }
 
-.language-toggle button {
-    background: none;
-    border: none;
-    color: #9ca763;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.3s ease;
+/* Phones: image almost full width; arrows move to the bottom corners next
+   to the counter so they don't cover the picture (swiping works too) */
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 94%;
+        max-height: 72vh;
+        border-radius: 8px;
+    }
+    .modal-close {
+        top: 10px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        font-size: 48px;
+        padding-bottom: 8px;
+    }
+    .arrow,
+    .arrow:hover,
+    .arrow:focus-visible {
+        top: auto;
+        bottom: 2vh;
+        transform: none;
+        font-size: 48px;
+        padding: 4px 12px;
+    }
+    .left-arrow { left: 8px; }
+    .right-arrow { right: 8px; }
+    .modal-footer {
+        bottom: calc(2vh + 14px);
+        width: 60%;
+    }
+    .modal-alt-text { font-size: 16px; }
+    .modal-counter { font-size: 14px; }
 }
 
-.language-toggle button:hover {
-    color: #1B211A;
-}
 
 
 .video-container {
@@ -484,8 +554,8 @@ p {
     padding: 20px 0;        /* Vertical spacing only, so the video is as wide as the text */
     box-sizing: border-box;
     opacity: 0;
-    animation: fadeIn 2s ease-in-out both;
-    animation-delay: 0.5s;
+    animation: fadeIn 0.8s ease-out both;
+    animation-delay: 0.2s;
 }
 
 /* Mobile: same 10px side gutters as the .image-container padding, so video
@@ -599,78 +669,180 @@ p {
     }
 }
 
-/* Add this to your existing CSS */
-.about-container {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
-    width: 90%;           /* Match .text-container / .image-container on other pages */
-    max-width: 1700px;    /* Match the site-wide content column */
-    margin: 0 auto;
-    padding: 0;
-}
-
-/* Inside the flex row the text column shouldn't keep its page-level width */
-.about-container .text-container {
-    flex: 1;
-    width: auto;
-    margin: 0;
-    min-width: 0;
-}
-
-/* Render the blank lines in the data-english/data-dutch text as paragraph breaks */
+/* Render blank lines in paragraph text as paragraph breaks */
 .text-container p {
     white-space: pre-line;
+    max-width: 50em;      /* Keep lines a readable length on wide screens */
+    line-height: 1.5;
 }
 
-.title-column {
-    flex: 1;
-    margin-right: 20px;
+/* Homepage heading block: as wide as the name, so the introduction below
+   runs exactly to the end of "Hilara" */
+.home-heading {
+    width: fit-content;
+    max-width: 100%;
 }
 
-.content-column {
-    flex: 2;
+/* Homepage: short introduction under the tagline. width 0 + min-width 100%
+   lets the name set the width, the text just wraps inside it */
+.text-container p.home-intro {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+    margin: 18px 0 0;
+    animation-delay: 0.3s;
+}
+
+/* Project type under the title, e.g. "Natuurinclusieve loopbrug" */
+.text-container p.project-subtitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--green-text);
+    margin: 0 0 4px;
+}
+
+/* Pull-quote / small heading inside a project text */
+.text-container p.project-quote {
+    font-family: madink, sans-serif;
+    font-weight: normal;
+    font-size: 32px;
+    color: var(--green);
+    margin: 30px 0 0;
+}
+
+/* Previous / next project links at the bottom of a project page */
+.project-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 90%;
+    max-width: 1700px;
+    margin: 60px auto 0;
+    text-align: left;
+}
+
+.project-nav-link {
     display: flex;
     flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: #21221c;
+    font-size: 16px;
+    transition: color 0.3s ease;
 }
 
+.project-nav-link strong {
+    font-family: madink, sans-serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: var(--green);
+    transition: color 0.3s ease;
+}
 
-.about-image {
-    width: 35%;
-    flex-shrink: 0;
-    height: auto;
-    align-self: flex-start;
-    margin-top: 197px;    /* Top edge lines up exactly with the first paragraph (H1 + language toggle height) */
-    animation: fadeIn 2s ease-in-out forwards;
+.project-nav-link.next {
+    text-align: right;
+}
+
+.project-nav-link:hover,
+.project-nav-link:hover strong {
+    color: var(--olive);
+}
+
+/* Planting plan list (Pachamama) */
+.plant-list {
+    columns: 3 260px;
+    column-gap: 40px;
+    margin-top: 16px;
+    animation: fadeIn 0.8s ease-out both;
+    animation-delay: 0.2s;
+}
+
+.plant-group {
+    break-inside: avoid;
+    margin-bottom: 24px;
+}
+
+.plant-group h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--green-text);
+    margin: 0 0 8px;
+}
+
+.plant-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #21221c;
+}
+
+@media (max-width: 768px) {
+    .text-container p.project-subtitle { font-size: 14px; }
+    .text-container p.project-quote { font-size: 24px; }
+    .project-nav { padding: 0 10px; box-sizing: border-box; margin-top: 30px; }
+    .project-nav-link { font-size: 13px; }
+    .project-nav-link strong { font-size: 18px; color: var(--green-text); }  /* Small text: darker green */
+    .plant-group ul { font-size: 15px; }
 }
 
 #contact {
     padding: 100px 0;
     text-align: center;
-    font-family: Helvetica, sans-serif;
+    font-family: "Nunito", Helvetica, sans-serif;
+    font-weight: 600;
 }
 
 .contact-info {
     max-width: 800px;
     margin: 0 auto;
     font-size: 30px;
-    color: #6a9a47;
+    color: var(--green);
 }
 
 .contact-info a {
-    display: inline-block;
-    font-size: 28px;        /* Slightly bigger than the 20px body text */
-    padding: 10px 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-family: madink, sans-serif;  /* Same font as the nav header */
+    font-weight: normal;
+    font-size: 26px;
+    padding: 10px 22px;
     margin: 0 8px;
-    color: #1B211A;
-    text-decoration: none;  
+    color: var(--green);
+    text-decoration: none;
     transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hand-printed stamp icons. The SVG is used as a mask so the ink colour
+   comes from background-color and can change on hover. */
+.stamp {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+    background-color: currentColor;  /* Follows the link colour (hover + flash) */
+    -webkit-mask: var(--stamp) center / contain no-repeat;
+            mask: var(--stamp) center / contain no-repeat;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Each stamp sits at a slightly different angle, like it was pressed by hand */
+.stamp-linkedin  { --stamp: url('/images/icons/stamp-linkedin.svg');  transform: rotate(-3deg); }
+.stamp-instagram { --stamp: url('/images/icons/stamp-instagram.svg'); transform: rotate(2deg); }
+.stamp-email     { --stamp: url('/images/icons/stamp-email.svg');     transform: rotate(-1.5deg); }
+
+.contact-info a:hover .stamp {
+    transform: rotate(0deg) scale(1.08);
 }
 
 @media (max-width: 768px) {
   .contact-info a {
-    font-size: 20px;
-    margin: 0 20px;
+    font-size: 19px;
+    color: var(--green-text);  /* Small text: darker green */
+    margin: 0 10px;
      padding: 0px 0px;
   }
 }
@@ -682,13 +854,77 @@ p {
 }
 
 .contact-info a:hover {
-    color: #9ca763;
+    color: var(--olive);
 }
 
+
+/* Back-to-top arrow (added by script.js): hidden at the top of the page,
+   fades in softly once body.scrolled is set */
+.to-top {
+    position: fixed;
+    right: 32px;
+    bottom: 24px;
+    z-index: 900;            /* Above the page, below the image lightbox */
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: madink, sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    padding-top: 14px;       /* A "^" sits high in its line: centre it in the button */
+    box-sizing: border-box;
+    color: #21221c;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease, color 0.3s ease, visibility 0s linear 0.6s;
+}
+
+body.scrolled .to-top {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease, color 0.3s ease, visibility 0s;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+    color: var(--olive);
+    transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+    .to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 48px;
+        padding-top: 10px;
+    }
+}
 
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+@keyframes imgFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Visitors who ask their system for less motion get everything at once */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
 }
 
 
@@ -703,16 +939,6 @@ p {
         margin-bottom: 10px;
     }
 
-    .about-container {
-        flex-direction: column;
-    }
-
-
-    .about-image {
-        width: calc(100% - 20px);  /* Same 10px gutters as the text above it */
-        margin-top: 0;
-        align-self: center;
-    }
 
     .projects-grid {
         grid-template-columns: 1fr;
@@ -723,35 +949,20 @@ p {
         gap: 20px;            /* Same spacing between cards as desktop (~4% of a column) */
     }
 
-    /* The 96% width leaves a 4% gap on the right of each card
-       (column spacing on desktop) — remove it in the single column
-       so cards sit perfectly centered */
-    .card img,
-    .card::before {
-        width: 100%;
-        height: 100%;
+    /* Single column on mobile: every card is a plain full-width square */
+    .projects-grid .card {
+        grid-column: auto;
+        aspect-ratio: 1 / 1;
     }
-
-    header img {
-        width: 75px;
-    }
-
-    /* Nav bar styling now lives in the base nav rule (full-width sticky bar);
-       only the mobile padding differs, set in the media block above */
 
     nav a {
-        font-size: 20px;
+        font-size: 18px;
     }
 
-   @media (max-width: 768px) {
     h1 {
         font-size: 30px;
-        width: 100%;
-        padding: 0 0px;
-        transform: translateX(0); /* Reset fix on mobile as padding handles it */
-        box-sizing: border-box;
+        transform: translateX(0); /* No optical nudge needed at this size */
     }
-}
 
     p {
         font-size: 15px;
@@ -759,10 +970,6 @@ p {
 
     .image-grid {
         grid-template-columns: 1fr;
-    }
-
-    .language-toggle button {
-        font-size: 10px;
     }
 }
 
@@ -780,8 +987,8 @@ p {
     
     /* Your original animation */
     opacity: 0;
-    animation: fadeIn 2s ease-in-out forwards;
-    animation-delay: 0.5s; 
+    animation: fadeIn 0.8s ease-out forwards;
+    animation-delay: 0.2s; 
 }
 
 @media (hover: none), (max-width: 768px) {
@@ -798,14 +1005,14 @@ p {
     font-size: 20px;       /* Matches your paragraph size */
     font-weight: bold;     /* Makes it stand out slightly */
     text-decoration: none; /* Removes standard underline */
-    color: #1B211A;        /* Default Black */
+    color: #21221c;        /* Default Black */
     transition: color 0.3s ease;
     cursor: pointer;
 }
 
 /* Hover Effect */
 .video-link:hover {
-    color: #9ca763;        /* Turns Yellow on hover */
+    color: var(--olive);        
 }
 
 /* Mobile adjustment */
@@ -815,68 +1022,221 @@ p {
     }
 }
 
+/* The stamp uses currentColor, so text and stamp flash together */
 @keyframes flash-icons {
     0% {
-        color: #1B211A;
-        border-color: #1B211A;
+        color: var(--green);
         transform: scale(1);
     }
     10% {
-        color: #9ca763;        /* First Flash: Green */
-        border-color: #9ca763; /* Pill border flashes along with the text */
+        color: var(--olive);        /* Flash: olive */
         transform: scale(1.1); /* Scale Up: Peak size */
     }
     25% {
-        color: #1B211A;       /* Reset Color: Black */
-        border-color: #1B211A;
+        color: var(--green);        /* Back to the normal green */
         transform: scale(1);   /* Scale Down: Back to normal */
     }
-
 }
 
 
 .flash-active {
-    display: inline-block;
-    animation: flash-icons 1.5s ease-out; 
+    animation: flash-icons 1.5s ease-out;
 }
 
-
-@font-face {
-  font-family: 'bumiku';
-  src: url('/fonts/bumiku.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap; /* Tells the browser to show a fallback font immediately until the custom one loads */
-}
 
 @font-face {
   font-family: 'madink';
   src: url('/fonts/madink.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
-  font-display: swap; /* Tells the browser to show a fallback font immediately until the custom one loads */
+  font-display: block; /* Headings wait briefly for this font instead of flashing a fallback */
 }
 
-@font-face {
-  font-family: 'chi';
-  src: url('/fonts/chi.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap; /* Tells the browser to show a fallback font immediately until the custom one loads */
+/* ------------------------------------------------------------------
+   Over mij page:
+   [ OVER MIJ ---------------------------------------------- ]
+   [ name, role, photo ] [ profiel (across both columns) ---- ]
+   [                   ] [ opleiding  ] [ vaardigheden        ]
+   [                   ] [ ervaring   ] [ eigenschappen       ]
+   ------------------------------------------------------------------ */
+.about-page {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+        "title title      title"
+        "intro bio        bio"
+        "intro education  side"
+        "intro experience side";
+    column-gap: 70px;
+    width: 90%;
+    max-width: 1700px;
+    margin: 0 auto;
+    text-align: left;
+    color: #21221c;
 }
 
-@font-face {
-  font-family: 'thaya';
-  src: url('/fonts/thaya.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap; /* Tells the browser to show a fallback font immediately until the custom one loads */
+.about-title      { grid-area: title; }
+.about-intro      { grid-area: intro; }
+.about-bio        { grid-area: bio; }
+.about-education  { grid-area: education; }
+.about-experience { grid-area: experience; }
+.about-side       { grid-area: side; }
+
+.about-title {
+    margin-bottom: 30px;
 }
 
-@font-face {
-  font-family: 'thaya2';
-  src: url('/fonts/thaya2.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap; /* Tells the browser to show a fallback font immediately until the custom one loads */
+/* Name lines up with the "Profiel" heading next to it */
+.about-name {
+    font-family: madink, sans-serif;
+    font-weight: normal;
+    font-size: clamp(20px, 1.85vw, 30px);  /* Scales so the name stays on one line */
+    white-space: nowrap;
+    color: var(--green);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.about-role {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--green-text);
+    margin: 6px 0 24px;
+}
+
+/* Photo directly under the name and role */
+.about-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    animation: fadeIn 0.7s ease-out 4s both;  /* See .image-grid img */
+}
+
+/* Image finished loading (script.js): fade it in now. A different keyframe
+   name makes the browser start a fresh animation instead of the delayed one. */
+.image-grid img.loaded,
+.about-photo.loaded {
+    animation: imgFadeIn 0.7s ease-out both;
+}
+
+.about-block {
+    margin-bottom: 40px;
+    animation: fadeIn 0.8s ease-out both;
+    animation-delay: 0.2s;
+}
+
+/* Green heading with the dotted rule underneath */
+.about-block h2 {
+    font-family: madink, sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    color: var(--green);
+    margin: 0 0 16px;
+    padding-bottom: 6px;
+    border-bottom: 3px dotted #9ca763;
+}
+
+.about-bio p {
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.about-item {
+    font-size: 17px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+.about-item strong,
+.about-item span {
+    display: block;
+}
+
+.about-date {
+    color: var(--green-text);
+    font-size: 15px;
+}
+
+/* Vaardigheden: two small columns, as in the PDF */
+.about-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+}
+
+/* Tablet: two columns, photo column next to profiel + opleiding */
+@media (max-width: 1100px) {
+    .about-page {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr auto;  /* Photo's extra height goes below Opleiding */
+        grid-template-areas:
+            "title      title"
+            "intro      bio"
+            "intro      education"
+            "experience side";
+        column-gap: 50px;
+    }
+}
+
+/* Mobile: one column, photo under the title */
+@media (max-width: 768px) {
+    .about-page {
+        grid-template-columns: 1fr;
+        grid-template-areas: "title" "intro" "bio" "education" "experience" "side";
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+    .about-title { margin-bottom: 12px; }
+    .about-name { font-size: 24px; }
+    .about-role { font-size: 14px; margin-bottom: 20px; }
+    .about-photo { margin: 0 0 40px; }
+    .about-block h2 { font-size: 28px; }
+    .about-bio p, .about-item { font-size: 15px; }
+}
+
+/* Film grain on the page background only (photos, cards and text stay clean).
+   The noise tile is layered over the page colour on every surface that paints
+   that colour itself: the page, the sticky nav bar and the image lightbox.
+   background-attachment: fixed keeps all of them on the same grid, so the
+   grain lines up seamlessly where the nav meets the page.
+   Strength: opacity='0.08' inside the SVG. Coarseness: baseFrequency
+   (lower = bigger grain). */
+:root {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+body,
+nav,
+.modal {
+    background: var(--grain) 0 0 / 240px 240px fixed, #eeeeee;
+}
+
+/* Keyboard focus (Tab): a green ring round links and buttons. Only shown
+   for keyboard use (:focus-visible), never after a mouse click. The lightbox
+   buttons and the ^ arrow light up olive instead (see their own rules). */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--green-text);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Project stamps: the focused one lights up like on hover */
+.card-stamp:focus-visible,
+.to-top:focus-visible {
+    outline: none;
+}
+
+/* 404 page: links back into the site */
+.not-found-links a {
+    color: var(--green-text);
+    text-underline-offset: 3px;
+    transition: color 0.3s ease;
+}
+
+.not-found-links a:hover {
+    color: var(--olive);
 }

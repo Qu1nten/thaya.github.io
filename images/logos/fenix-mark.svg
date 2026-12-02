@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- ISE Fenix stamp: bamboo bench on an iron rack, drawer crate, cups and daisies breaking out of the block -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block -->
+    <rect x="95" y="104" width="210" height="196" fill="#fff"/>
+
+    <!-- daisies in a pot, breaking out over the top-left of the block -->
+    <path d="M118 196 Q90.0 150.0 78 92" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M118 196 Q110.0 139.0 118 70" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M118 196 Q127.0 156.0 152 104" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M118 196 Q101.0 170.0 100 132" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M118 196 Q121.0 177.0 140 146" fill="none" stroke="#fff" stroke-width="7.5"/>
+    <path d="M118 196 Q90.0 150.0 78 92" fill="none" stroke="#000" stroke-width="2.6"/><path d="M118 196 Q110.0 139.0 118 70" fill="none" stroke="#000" stroke-width="2.6"/><path d="M118 196 Q127.0 156.0 152 104" fill="none" stroke="#000" stroke-width="2.6"/><path d="M118 196 Q101.0 170.0 100 132" fill="none" stroke="#000" stroke-width="2.6"/><path d="M118 196 Q121.0 177.0 140 146" fill="none" stroke="#000" stroke-width="2.6"/>
+    <path d="M93.0 92.0 Q98.9 98.1 90.6 100.1 Q92.2 108.4 84.2 105.6 Q81.1 113.5 75.9 106.8 Q69.0 111.8 68.2 103.3 Q59.7 103.8 63.6 96.2 Q56.2 92.0 63.6 87.8 Q59.7 80.2 68.2 80.7 Q69.0 72.2 75.9 77.2 Q81.1 70.5 84.2 78.4 Q92.2 75.6 90.6 83.9 Q98.9 85.9 93.0 92.0 Z" fill="#000" stroke="#fff" stroke-width="3.2"/><circle cx="78" cy="92" r="6.3" fill="#fff"/><path d="M132.0 70.0 Q137.5 75.7 129.8 77.6 Q131.3 85.3 123.8 82.7 Q120.9 90.1 116.0 83.9 Q109.6 88.5 108.8 80.6 Q100.9 81.0 104.6 73.9 Q97.7 70.0 104.6 66.1 Q100.9 59.0 108.8 59.4 Q109.6 51.5 116.0 56.1 Q120.9 49.9 123.8 57.3 Q131.3 54.7 129.8 62.4 Q137.5 64.3 132.0 70.0 Z" fill="#000" stroke="#fff" stroke-width="3.2"/><circle cx="118" cy="70" r="5.9" fill="#fff"/><path d="M164.0 104.0 Q168.7 108.9 162.1 110.5 Q163.4 117.2 157.0 114.9 Q154.5 121.2 150.3 115.9 Q144.8 119.8 144.1 113.1 Q137.4 113.4 140.5 107.4 Q134.6 104.0 140.5 100.6 Q137.4 94.6 144.1 94.9 Q144.8 88.2 150.3 92.1 Q154.5 86.8 157.0 93.1 Q163.4 90.8 162.1 97.5 Q168.7 99.1 164.0 104.0 Z" fill="#000" stroke="#fff" stroke-width="3.2"/><circle cx="152" cy="104" r="5.0" fill="#fff"/><path d="M112.0 132.0 Q116.7 136.9 110.1 138.5 Q111.4 145.2 105.0 142.9 Q102.5 149.2 98.3 143.9 Q92.8 147.8 92.1 141.1 Q85.4 141.4 88.5 135.4 Q82.6 132.0 88.5 128.6 Q85.4 122.6 92.1 122.9 Q92.8 116.2 98.3 120.1 Q102.5 114.8 105.0 121.1 Q111.4 118.8 110.1 125.5 Q116.7 127.1 112.0 132.0 Z" fill="#000" stroke="#fff" stroke-width="3.2"/><circle cx="100" cy="132" r="5.0" fill="#fff"/><path d="M150.0 146.0 Q153.9 150.1 148.4 151.4 Q149.5 157.0 144.2 155.1 Q142.1 160.4 138.6 155.9 Q134.0 159.2 133.5 153.6 Q127.8 153.8 130.4 148.8 Q125.5 146.0 130.4 143.2 Q127.8 138.2 133.5 138.4 Q134.0 132.8 138.6 136.1 Q142.1 131.6 144.2 136.9 Q149.5 135.0 148.4 140.6 Q153.9 141.9 150.0 146.0 Z" fill="#000" stroke="#fff" stroke-width="3.2"/><circle cx="140" cy="146" r="4.2" fill="#fff"/>
+
+    <!-- recycled drawer turned crate, with the pot and two bamboo cups on top -->
+    <rect x="98" y="220" width="72" height="80" fill="#000" stroke="#fff" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="2.6">
+      <path d="M100 247 H168 M100 274 H168"/>
+      <path d="M125 256 h20 v7 h-20 z"/>
+    </g>
+    <path d="M104 194 h28 l-4 26 h-20 z" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <g fill="#000" stroke="#fff" stroke-width="3">
+      <rect x="140" y="196" width="12" height="24"/><rect x="155" y="204" width="12" height="16"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2.2"><path d="M140 206 h12 M155 211 h12"/></g>
+
+    <!-- bamboo frame and iron rack -->
+    <g fill="none" stroke="#000" stroke-width="2.8"><path d="M198 210 V276"/><path d="M214 210 V276"/><path d="M230 210 V276"/><path d="M246 210 V276"/><path d="M262 210 V276"/><path d="M278 210 V276"/><path d="M294 210 V276"/></g>
+    <g fill="#000" stroke="#fff" stroke-width="3">
+      <rect x="178" y="200" width="11" height="100"/>
+      <rect x="296" y="200" width="11" height="100"/>
+      <rect x="170" y="276" width="168" height="10" rx="5"/>
+    </g>
+    <g stroke="#fff" stroke-width="2.4"><path d="M178 238 h11 M296 246 h11 M246 277 v8"/></g>
+
+    <!-- bamboo seat poles, sticking out past the block on the right -->
+    <rect x="160" y="160" width="190" height="13" rx="6.5" fill="#000" stroke="#fff" stroke-width="3.2"/><path d="M238 162 v9" stroke="#fff" stroke-width="2.6"/><ellipse cx="166.5" cy="166.5" rx="3.2" ry="3.8" fill="#fff"/><rect x="154" y="174" width="193" height="13" rx="6.5" fill="#000" stroke="#fff" stroke-width="3.2"/><path d="M284 176 v9" stroke="#fff" stroke-width="2.6"/><ellipse cx="160.5" cy="180.5" rx="3.2" ry="3.8" fill="#fff"/><rect x="148" y="188" width="196" height="13" rx="6.5" fill="#000" stroke="#fff" stroke-width="3.2"/><path d="M220 190 v9" stroke="#fff" stroke-width="2.6"/><ellipse cx="154.5" cy="194.5" rx="3.2" ry="3.8" fill="#fff"/>
+
+    <!-- leafy shrub breaking out on the left -->
+    <g fill="#000" stroke="#fff" stroke-width="3.2">
+      <path d="M100 300 C82 296 64 286 58 270 C74 268 90 278 100 290 Z"/>
+      <path d="M100 296 C86 282 76 262 78 244 C92 252 100 270 104 290 Z"/>
+      <path d="M96 300 C78 304 60 300 48 292 C62 284 82 288 96 296 Z"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2"><path d="M98 293 L66 273 M101 290 L82 252"/></g>
+
+    <!-- ground band, like the reference's bottom strip -->
+    <g fill="none" stroke="#fff" stroke-width="4.5">
+      <path d="M95 300 H305"/>
+      <path d="M95 300 V342 H305 V300"/>
+      <path d="M95 322 C140 314 170 328 210 320 S280 314 305 324"/>
+      <path d="M120 342 C160 330 200 338 240 330 S290 334 305 336"/>
+    </g>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

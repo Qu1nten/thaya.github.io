@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Thee pavilion stamp: ink block, pavilion cut out in paper, roof and curtains breaking out past the edges -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block -->
+    <rect x="95" y="104" width="210" height="196" fill="#fff"/>
+
+    <!-- timber posts, poking out above the roof -->
+    <g fill="#000" stroke="#fff" stroke-width="3.5">
+      <rect x="106" y="58" width="9" height="250"/>
+      <rect x="168" y="62" width="9" height="246"/>
+      <rect x="223" y="58" width="9" height="250"/>
+      <rect x="285" y="54" width="9" height="254"/>
+    </g>
+    <!-- sheer curtain panels (paper), billowing out of the block -->
+    <g fill="#000" stroke="#fff" stroke-width="4">
+      <path d="M104 134 H156 C164 182 148 236 158 300 H118 C96 290 86 276 84 258 C74 246 76 228 84 214 C72 196 78 172 90 162 C86 148 94 138 104 134 Z"/>
+      <path d="M296 134 H244 C236 182 252 236 242 300 H282 C304 290 314 276 316 258 C326 246 324 228 316 214 C328 196 322 172 310 162 C314 148 306 138 296 134 Z"/>
+    </g>
+    <!-- curtain folds -->
+    <g fill="none" stroke="#fff" stroke-width="2.4">
+      <path d="M112 142 C100 180 98 230 110 288"/><path d="M146 140 C152 170 144 200 148 232"/>
+      <path d="M288 142 C300 180 302 230 290 288"/><path d="M254 140 C248 170 256 200 252 232"/>
+    </g>
+    <!-- banana plant behind the left curtain -->
+    <g transform="translate(-8 0)">
+    <g fill="#fff">
+      <path d="M128 252 h32 l-4 28 h-24 z"/>
+      <path d="M144 252 C140 230 132 215 124 196 C134 206 142 222 146 250 Z"/>
+      <ellipse cx="128" cy="205" rx="6" ry="25" transform="rotate(-22 128 205)"/>
+      <ellipse cx="149" cy="196" rx="6.5" ry="31" transform="rotate(12 149 196)"/>
+      <ellipse cx="160" cy="226" rx="5" ry="18" transform="rotate(52 160 226)"/>
+      <ellipse cx="125" cy="236" rx="4.5" ry="14" transform="rotate(-62 125 236)"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="3">
+      <path d="M144 252 L130 210 M144 252 L148 200 M144 252 L157 228"/>
+    </g>
+    </g>
+    <!-- monstera behind the right curtain -->
+    <g transform="translate(8 0)">
+    <g fill="#fff">
+      <path d="M241 264 h33 l-3 22 h-27 z"/>
+      <circle cx="247" cy="240" r="11"/><circle cx="266" cy="233" r="13"/>
+      <circle cx="257" cy="216" r="10"/><circle cx="279" cy="250" r="8"/>
+    </g>
+    <g fill="none" stroke="#000" stroke-width="2.2">
+      <path d="M247 240 l-7 -5 M266 233 l8 -7 M266 233 l-2 -10 M257 216 l-6 -5"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="3">
+      <path d="M257 264 L247 242 M257 264 L265 236 M257 264 L258 218 M257 264 L278 251"/>
+    </g>
+    </g>
+
+    <!-- tea corner in the open middle: counter, steaming cup, two stools -->
+    <g fill="#000">
+      <rect x="176" y="192" width="48" height="7"/>
+      <path d="M189 172 h22 l-3 20 h-16 z"/>
+    </g>
+    <g fill="none" stroke="#000" stroke-width="3.4">
+      <path d="M211 176 q9 1 3 11"/>
+      <path d="M195 164 q-6 -8 0 -15 t0 -14"/><path d="M205 164 q6 -8 0 -15 t0 -14"/>
+      <path d="M181 234 h16 M184 234 l10 64 M194 234 l-10 64 M182 262 h14"/>
+      <path d="M203 234 h16 M206 234 l10 64 M216 234 l-10 64 M204 262 h14"/>
+    </g>
+
+    <!-- beam under the roof, sticking out on both sides -->
+    <rect x="64" y="124" width="272" height="10" fill="#000" stroke="#fff" stroke-width="4"/>
+    <!-- corrugated roof breaking out of the block -->
+    <path d="M56 98 L346 74 L346 91.0 Q345.0 99.1 344 91.2 Q336.0 99.8 328 92.5 Q320.0 101.2 312 93.8 Q304.0 102.5 296 95.1 Q288.0 103.8 280 96.5 Q272.0 105.1 264 97.8 Q256.0 106.4 248 99.1 Q240.0 107.8 232 100.4 Q224.0 109.1 216 101.8 Q208.0 110.4 200 103.1 Q192.0 111.7 184 104.4 Q176.0 113.1 168 105.7 Q160.0 114.4 152 107.1 Q144.0 115.7 136 108.4 Q128.0 117.0 120 109.7 Q112.0 118.4 104 111.0 Q96.0 119.7 88 112.4 Q80.0 121.0 72 113.7 Q64.0 122.3 56 115.0 Z" fill="#000" stroke="#fff" stroke-width="4.5"/>
+    <g stroke="#fff" stroke-width="2.4"><path d="M345.0 78.1 V93.1"/><path d="M336.0 78.8 V93.8"/><path d="M320.0 80.2 V95.2"/><path d="M304.0 81.5 V96.5"/><path d="M288.0 82.8 V97.8"/><path d="M272.0 84.1 V99.1"/><path d="M256.0 85.4 V100.4"/><path d="M240.0 86.8 V101.8"/><path d="M224.0 88.1 V103.1"/><path d="M208.0 89.4 V104.4"/><path d="M192.0 90.7 V105.7"/><path d="M176.0 92.1 V107.1"/><path d="M160.0 93.4 V108.4"/><path d="M144.0 94.7 V109.7"/><path d="M128.0 96.0 V111.0"/><path d="M112.0 97.4 V112.4"/><path d="M96.0 98.7 V113.7"/><path d="M80.0 100.0 V115.0"/><path d="M64.0 101.3 V116.3"/></g>
+
+    <!-- floor beam and ground band, like the reference's bottom strip -->
+    <rect x="70" y="300" width="260" height="10" fill="#000" stroke="#fff" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="4.5">
+      <path d="M95 310 V342 H305 V310"/>
+      <path d="M95 324 C140 316 170 330 210 322 S280 316 305 326"/>
+      <path d="M120 342 C160 330 200 338 240 330 S290 334 305 336"/>
+    </g>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

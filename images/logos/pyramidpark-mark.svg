@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Pyramid Park stamp: rooftop park plan, pyramid roofs on the lawn, gravel path and trees breaking out of the block -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ink block: the lawn -->
+    <rect x="92" y="92" width="216" height="216" fill="#fff"/>
+
+    <!-- three paper pyramid roofs and one grass pyramid -->
+    <rect x="106" y="106" width="66" height="66" fill="#000" stroke="#fff" stroke-width="4.5"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M106 106 L172 172 M172 106 L106 172"/><path d="M117.0 106 V117.0 M117.0 172 V161.0 M106 117.0 H117.0 M172 117.0 H161.0"/><path d="M128.0 106 V128.0 M128.0 172 V150.0 M106 128.0 H128.0 M172 128.0 H150.0"/><path d="M139.0 106 V139.0 M139.0 172 V139.0 M106 139.0 H139.0 M172 139.0 H139.0"/><path d="M150.0 106 V128.0 M150.0 172 V150.0 M106 150.0 H128.0 M172 150.0 H150.0"/><path d="M161.0 106 V117.0 M161.0 172 V161.0 M106 161.0 H117.0 M172 161.0 H161.0"/></g>
+    <rect x="236" y="104" width="62" height="62" fill="#000" stroke="#fff" stroke-width="4.5"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M236 104 L298 166 M298 104 L236 166"/><path d="M246.3 104 V114.3 M246.3 166 V155.7 M236 114.3 H246.3 M298 114.3 H287.7"/><path d="M256.7 104 V124.7 M256.7 166 V145.3 M236 124.7 H256.7 M298 124.7 H277.3"/><path d="M267.0 104 V135.0 M267.0 166 V135.0 M236 135.0 H267.0 M298 135.0 H267.0"/><path d="M277.3 104 V124.7 M277.3 166 V145.3 M236 145.3 H256.7 M298 145.3 H277.3"/><path d="M287.7 104 V114.3 M287.7 166 V155.7 M236 155.7 H246.3 M298 155.7 H287.7"/></g>
+    <rect x="236" y="228" width="62" height="62" fill="#000" stroke="#fff" stroke-width="4.5"/><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M236 228 L298 290 M298 228 L236 290"/><path d="M246.3 228 V238.3 M246.3 290 V279.7 M236 238.3 H246.3 M298 238.3 H287.7"/><path d="M256.7 228 V248.7 M256.7 290 V269.3 M236 248.7 H256.7 M298 248.7 H277.3"/><path d="M267.0 228 V259.0 M267.0 290 V259.0 M236 259.0 H267.0 M298 259.0 H267.0"/><path d="M277.3 228 V248.7 M277.3 290 V269.3 M236 269.3 H256.7 M298 269.3 H277.3"/><path d="M287.7 228 V238.3 M287.7 290 V279.7 M236 279.7 H246.3 M298 279.7 H287.7"/></g>
+    <rect x="102" y="222" width="76" height="72" fill="none" stroke="#000" stroke-width="3.5"/>
+    <path d="M102 222 L178 294 M178 222 L102 294" stroke="#000" stroke-width="3" fill="none"/>
+
+    <!-- gravel path breaking out at the top and through the gate at the bottom -->
+    <path d="M186 70 C186 110 176 140 190 170 C204 200 182 240 192 272 C196 296 192 318 194 336 H232 C230 316 236 290 230 262 C222 226 244 196 228 160 C214 128 222 100 222 70 Z" fill="#000" stroke="#fff" stroke-width="4"/>
+    <clipPath id="gp"><path d="M186 70 C186 110 176 140 190 170 C204 200 182 240 192 272 C196 296 192 318 194 336 H232 C230 316 236 290 230 262 C222 226 244 196 228 160 C214 128 222 100 222 70 Z"/></clipPath>
+    <g fill="#fff" clip-path="url(#gp)"><circle cx="217.3" cy="138.0" r="1.8"/><circle cx="202.4" cy="230.2" r="1.5"/><circle cx="219.6" cy="81.3" r="1.7"/><circle cx="231.8" cy="137.1" r="1.9"/><circle cx="198.0" cy="288.8" r="2.0"/><circle cx="219.4" cy="116.0" r="2.3"/><circle cx="210.2" cy="209.8" r="2.1"/><circle cx="219.9" cy="94.1" r="2.0"/><circle cx="199.6" cy="153.9" r="2.3"/><circle cx="212.6" cy="197.1" r="2.3"/><circle cx="209.5" cy="258.0" r="1.8"/><circle cx="195.6" cy="279.8" r="2.3"/><circle cx="187.9" cy="299.5" r="1.5"/><circle cx="230.9" cy="132.7" r="1.8"/><circle cx="191.2" cy="235.9" r="1.9"/><circle cx="206.1" cy="175.2" r="2.0"/><circle cx="212.2" cy="225.2" r="2.1"/><circle cx="215.1" cy="312.1" r="2.4"/><circle cx="185.6" cy="247.2" r="2.3"/><circle cx="218.9" cy="321.1" r="2.0"/><circle cx="186.8" cy="257.9" r="2.2"/><circle cx="192.9" cy="222.5" r="1.5"/><circle cx="215.2" cy="293.2" r="1.5"/><circle cx="194.5" cy="279.8" r="1.6"/><circle cx="223.5" cy="152.1" r="2.3"/><circle cx="214.3" cy="89.1" r="1.4"/><circle cx="190.6" cy="259.0" r="2.3"/><circle cx="207.1" cy="325.1" r="2.4"/><circle cx="200.8" cy="156.0" r="2.0"/><circle cx="200.2" cy="85.9" r="1.8"/><circle cx="187.1" cy="231.8" r="1.4"/><circle cx="194.3" cy="296.7" r="2.4"/><circle cx="197.9" cy="304.0" r="1.9"/><circle cx="207.3" cy="209.1" r="2.0"/><circle cx="204.3" cy="218.9" r="2.3"/><circle cx="201.3" cy="205.8" r="2.1"/><circle cx="209.6" cy="137.9" r="2.4"/><circle cx="204.2" cy="209.3" r="1.4"/><circle cx="211.8" cy="182.6" r="1.4"/><circle cx="202.2" cy="233.2" r="1.5"/><circle cx="196.4" cy="236.1" r="2.1"/><circle cx="219.2" cy="166.8" r="2.1"/><circle cx="195.3" cy="83.6" r="2.1"/><circle cx="197.9" cy="320.8" r="1.9"/><circle cx="193.1" cy="227.4" r="1.8"/><circle cx="210.1" cy="156.8" r="2.0"/><circle cx="210.7" cy="153.7" r="2.2"/><circle cx="211.8" cy="84.8" r="2.1"/><circle cx="205.5" cy="156.1" r="2.2"/><circle cx="205.9" cy="138.2" r="1.8"/><circle cx="183.3" cy="253.9" r="1.7"/><circle cx="224.1" cy="162.1" r="1.8"/><circle cx="189.0" cy="293.6" r="1.7"/><circle cx="209.2" cy="241.9" r="1.9"/><circle cx="203.9" cy="134.7" r="1.9"/><circle cx="225.7" cy="126.1" r="2.2"/><circle cx="208.7" cy="124.3" r="2.2"/><circle cx="206.9" cy="239.8" r="1.7"/><circle cx="207.8" cy="110.7" r="2.2"/><circle cx="210.5" cy="146.3" r="1.8"/><circle cx="206.0" cy="183.8" r="2.3"/><circle cx="199.4" cy="117.3" r="2.3"/><circle cx="216.4" cy="299.8" r="1.8"/><circle cx="218.7" cy="317.4" r="1.6"/><circle cx="206.9" cy="265.9" r="2.1"/><circle cx="196.0" cy="208.8" r="1.7"/><circle cx="202.2" cy="135.3" r="2.0"/><circle cx="225.0" cy="150.3" r="1.4"/><circle cx="208.4" cy="305.7" r="2.3"/><circle cx="214.6" cy="303.9" r="2.0"/><circle cx="216.6" cy="81.3" r="1.6"/><circle cx="219.9" cy="153.6" r="1.9"/><circle cx="223.3" cy="182.3" r="2.0"/><circle cx="205.2" cy="164.0" r="2.3"/><circle cx="214.4" cy="198.3" r="1.8"/><circle cx="217.0" cy="127.7" r="2.2"/><circle cx="224.9" cy="121.2" r="2.3"/><circle cx="207.9" cy="281.1" r="1.4"/><circle cx="209.1" cy="236.4" r="1.4"/><circle cx="208.0" cy="146.4" r="1.9"/><circle cx="207.9" cy="184.6" r="2.2"/><circle cx="193.9" cy="78.5" r="1.5"/><circle cx="200.5" cy="109.4" r="2.4"/><circle cx="186.3" cy="293.3" r="1.9"/><circle cx="208.2" cy="157.6" r="1.8"/><circle cx="199.7" cy="241.0" r="1.8"/><circle cx="210.4" cy="126.2" r="1.5"/><circle cx="207.6" cy="218.0" r="1.8"/><circle cx="202.2" cy="98.1" r="1.8"/><circle cx="207.4" cy="230.3" r="1.8"/><circle cx="201.3" cy="279.9" r="1.8"/><circle cx="211.5" cy="171.8" r="2.1"/><circle cx="215.1" cy="184.0" r="1.9"/><circle cx="217.0" cy="139.8" r="2.1"/><circle cx="209.7" cy="96.0" r="1.8"/><circle cx="214.8" cy="299.7" r="1.8"/><circle cx="211.2" cy="304.3" r="1.7"/><circle cx="194.1" cy="195.0" r="2.2"/><circle cx="209.0" cy="244.9" r="2.2"/><circle cx="203.9" cy="246.2" r="2.0"/><circle cx="216.3" cy="104.0" r="1.4"/><circle cx="223.7" cy="114.2" r="1.4"/><circle cx="200.2" cy="101.1" r="2.3"/><circle cx="200.5" cy="123.1" r="2.2"/><circle cx="225.2" cy="108.6" r="2.1"/><circle cx="213.2" cy="288.7" r="2.0"/><circle cx="182.5" cy="279.3" r="2.2"/><circle cx="210.1" cy="206.9" r="1.5"/><circle cx="210.1" cy="266.7" r="1.5"/><circle cx="215.9" cy="159.7" r="2.2"/></g>
+    <path d="M180 336 q10 -14 22 -2 M244 336 q-10 -14 -22 -2" fill="none" stroke="#fff" stroke-width="3.5"/>
+
+    <!-- curved wooden benches -->
+    <g fill="#000" stroke="#fff" stroke-width="3.2">
+      <path d="M100 186 C124 184 146 192 170 196 L168 206 C146 202 124 196 100 196 Z"/>
+      <path d="M226 168 C238 186 236 206 238 228 L230 230 C228 208 230 188 218 172 Z"/>
+    </g>
+
+    <!-- trees and a flower bed breaking out of the block -->
+    <circle cx="318" cy="196" r="18" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M318 196 L331.8 200.3 M318 196 L321.2 210.0 M318 196 L307.4 205.8 M318 196 L304.2 191.7 M318 196 L314.8 182.0 M318 196 L328.6 186.2 " stroke="#fff" stroke-width="2.2" fill="none"/>
+    <circle cx="296" cy="214" r="13" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M296 214 L305.9 217.1 M296 214 L298.3 224.1 M296 214 L288.4 221.1 M296 214 L286.1 210.9 M296 214 L293.7 203.9 M296 214 L303.6 206.9 " stroke="#fff" stroke-width="2.2" fill="none"/>
+    <circle cx="314" cy="86" r="15" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M314 86 L325.5 89.5 M314 86 L316.7 97.7 M314 86 L305.2 94.2 M314 86 L302.5 82.5 M314 86 L311.3 74.3 M314 86 L322.8 77.8 " stroke="#fff" stroke-width="2.2" fill="none"/>
+    <path d="M84 104 C70 98 72 80 86 76 C92 64 112 66 118 76 C132 76 134 92 124 98 C118 108 96 110 84 104 Z" fill="#000" stroke="#fff" stroke-width="3.5"/>
+    <g fill="#fff"><circle cx="92" cy="88" r="3"/><circle cx="104" cy="82" r="3"/><circle cx="114" cy="92" r="3"/><circle cx="100" cy="96" r="2.5"/><circle cx="86" cy="96" r="2.2"/></g>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

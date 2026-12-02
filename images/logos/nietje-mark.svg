@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <!-- Het Nietje stamp: walled plan with the cross bench, hatched benches and staple brackets breaking out -->
+  <defs>
+    <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="w1" in2="fine" scale="2.2" xChannelSelector="G" yChannelSelector="R" result="ink"/>
+      <!-- sparse paper specks so the ink looks pressed, not printed -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -4.4" result="speck"/>
+      <feFlood flood-color="#000"/>
+      <feComposite in2="speck" operator="in" result="paperSpeck"/>
+      <feComposite in="paperSpeck" in2="ink" operator="atop" result="specked"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="specked"/></feMerge>
+    </filter>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+  <g filter="url(#stamp)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- legs of the wall that run out past the bottom -->
+    <g fill="#fff"><rect x="124" y="286" width="12" height="52"/><rect x="264" y="286" width="12" height="52"/></g>
+
+    <!-- ink block: the walled room -->
+    <rect x="98" y="108" width="204" height="184" fill="#fff"/>
+    <!-- inner face of the walls -->
+    <rect x="111" y="121" width="178" height="158" fill="none" stroke="#000" stroke-width="3"/>
+
+    <!-- hatched benches outside the walls, breaking out of the block -->
+    <rect x="118" y="68" width="164" height="34" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M124.0 70 V100 M130.0 70 V100 M136.0 70 V100 M142.0 70 V100 M148.0 70 V100 M154.0 70 V100 M160.0 70 V100 M166.0 70 V100 M172.0 70 V100 M178.0 70 V100 M184.0 70 V100 M190.0 70 V100 M196.0 70 V100 M202.0 70 V100 M208.0 70 V100 M214.0 70 V100 M220.0 70 V100 M226.0 70 V100 M232.0 70 V100 M238.0 70 V100 M244.0 70 V100 M250.0 70 V100 M256.0 70 V100 M262.0 70 V100 M268.0 70 V100 M274.0 70 V100 M280.0 70 V100 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="64" y="146" width="30" height="100" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M66 152.0 H92 M66 158.0 H92 M66 164.0 H92 M66 170.0 H92 M66 176.0 H92 M66 182.0 H92 M66 188.0 H92 M66 194.0 H92 M66 200.0 H92 M66 206.0 H92 M66 212.0 H92 M66 218.0 H92 M66 224.0 H92 M66 230.0 H92 M66 236.0 H92 M66 242.0 H92 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="306" y="146" width="30" height="100" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M308 152.0 H334 M308 158.0 H334 M308 164.0 H334 M308 170.0 H334 M308 176.0 H334 M308 182.0 H334 M308 188.0 H334 M308 194.0 H334 M308 200.0 H334 M308 206.0 H334 M308 212.0 H334 M308 218.0 H334 M308 224.0 H334 M308 230.0 H334 M308 236.0 H334 M308 242.0 H334 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="62" y="298" width="58" height="34" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M68.0 300 V330 M74.0 300 V330 M80.0 300 V330 M86.0 300 V330 M92.0 300 V330 M98.0 300 V330 M104.0 300 V330 M110.0 300 V330 M116.0 300 V330 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="280" y="298" width="58" height="34" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M286.0 300 V330 M292.0 300 V330 M298.0 300 V330 M304.0 300 V330 M310.0 300 V330 M316.0 300 V330 M322.0 300 V330 M328.0 300 V330 M334.0 300 V330 " stroke="#fff" stroke-width="1.8" fill="none"/>
+
+    <!-- staple-shaped wall brackets -->
+    <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="butt">
+      <path d="M96 114 H70 V138 H92"/><path d="M304 114 H330 V138 H308"/>
+      <path d="M92 254 H70 V284 H96"/><path d="M308 254 H330 V284 H304"/>
+    </g>
+
+    <!-- glass door in the bottom wall -->
+    <rect x="160" y="284" width="80" height="9" fill="#000" stroke="#fff" stroke-width="2.5"/>
+
+    <!-- wooden cross bench and two small benches, cut out of the floor -->
+    <rect x="186" y="132" width="28" height="124" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M188 138.0 H212 M188 144.0 H212 M188 150.0 H212 M188 156.0 H212 M188 162.0 H212 M188 168.0 H212 M188 174.0 H212 M188 180.0 H212 M188 186.0 H212 M188 192.0 H212 M188 198.0 H212 M188 204.0 H212 M188 210.0 H212 M188 216.0 H212 M188 222.0 H212 M188 228.0 H212 M188 234.0 H212 M188 240.0 H212 M188 246.0 H212 M188 252.0 H212 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="140" y="160" width="120" height="28" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M146.0 162 V186 M152.0 162 V186 M158.0 162 V186 M164.0 162 V186 M170.0 162 V186 M176.0 162 V186 M182.0 162 V186 M188.0 162 V186 M194.0 162 V186 M200.0 162 V186 M206.0 162 V186 M212.0 162 V186 M218.0 162 V186 M224.0 162 V186 M230.0 162 V186 M236.0 162 V186 M242.0 162 V186 M248.0 162 V186 M254.0 162 V186 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="140" y="206" width="26" height="14" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M142 211.0 H164 M142 216.0 H164 " stroke="#fff" stroke-width="1.8" fill="none"/>
+    <rect x="234" y="206" width="26" height="14" fill="#000" stroke="#fff" stroke-width="3.5"/><path d="M236 211.0 H258 M236 216.0 H258 " stroke="#fff" stroke-width="1.8" fill="none"/>
+  </g>
+    </mask>
+  </defs>
+  <rect width="400" height="400" fill="#4e772d" mask="url(#m)"/>
+</svg>

@@ -1,0 +1,17 @@
+# Local tools — needed to work on the site, not part of it
+.claude/
+
+# Source and reference files (e.g. the portfolio/CV PDF used to fill the site)
+*.pdf
+
+# Backups and drafts
+*-backup.*
+*.bak
+
+# Operating system junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Parked home icon for the nav bar (removed for now, kept locally)
+images/icons/home.svg

@@ -1,57 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <title>Thaya - Portfolio</title>
+    <title>Thaya Callisaya Hilara - Portfolio</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <title>Landing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio van Thaya Callisaya Hilara, groene ruimtelijk vormgever gespecialiseerd in interieurbeplanting en stadsvergroening.">
+    <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/madink.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <link rel="apple-touch-icon-precomposed" sizes="57x57" href="favicon/apple-touch-icon-57x57.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="favicon/apple-touch-icon-114x114.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="favicon/apple-touch-icon-72x72.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="favicon/apple-touch-icon-144x144.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="60x60" href="favicon/apple-touch-icon-60x60.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="favicon/apple-touch-icon-120x120.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="favicon/apple-touch-icon-76x76.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="favicon/apple-touch-icon-152x152.png" />
-    <link rel="icon" type="image/png" href="favicon/favicon-196x196.png" sizes="196x196" />
-    <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/png" href="favicon/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="favicon/favicon-16x16.png" sizes="16x16" />
-    <link rel="icon" type="image/png" href="favicon/favicon-128.png" sizes="128x128" />
-    <meta name="application-name" content="&nbsp;"/>
-    <meta name="msapplication-TileColor" content="#Thaya" />
-    <meta name="msapplication-TileImage" content="favicon/mstile-144x144.png" />
-    <meta name="msapplication-square70x70logo" content="favicon/mstile-70x70.png" />
-    <meta name="msapplication-square150x150logo" content="favicon/mstile-150x150.png" />
-    <meta name="msapplication-wide310x150logo" content="favicon/mstile-310x150.png" />
-    <meta name="msapplication-square310x310logo" content="favicon/mstile-310x310.png" />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/favicon/favicon-196x196.png" sizes="196x196">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon-152x152.png">
+    <meta name="theme-color" content="#eeeeee">
+    <link rel="canonical" href="https://callisaya.nl/">
 
-
+    <!-- Link previews (LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Thaya Callisaya Hilara">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Thaya Callisaya Hilara - Portfolio">
+    <meta property="og:description" content="Portfolio van Thaya Callisaya Hilara, groene ruimtelijk vormgever gespecialiseerd in interieurbeplanting en stadsvergroening.">
+    <meta property="og:url" content="https://callisaya.nl/">
+    <meta property="og:image" content="https://callisaya.nl/images/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    
-    
+
     <nav class="nav">
-        <a href="/" class="nav-name">Thaya</a>
-        <a href="#projects">Projecten</a> 
+        <a href="#projects">Projecten</a>
         <a href="/about">Over mij</a>
         <a href="#contact">Contact</a>
-        
     </nav>
 
     <div class="text-container">
+        <div class="home-heading">
         <h1 class="qfont">Thaya Callisaya Hilara</h1>
-        <p class="qfontsmall">Een ruimtelijk ontwerper gespecialiseerd in stedelijke vergroening</p>
-    </div>
-
-    <div class="highlight-container">
-        <div class="highlight" id="projectHighlight">
-            <img class="highlight-img active" id="highlightImgA" src="images/placeholders/p1.avif" alt="">
-            <img class="highlight-img" id="highlightImgB" src="images/placeholders/p2.avif" alt="">
-            <div class="highlight-text" id="highlightText">ZULLEN WE EVEN THEE DRINKEN?</div>
+        <p class="qfontsmall">Groene ruimtelijk vormgever, gespecialiseerd in interieurbeplanting en stadsvergroening</p>
+        <p class="home-intro">Ik ontwerp groene plekken waar mensen elkaar ontmoeten, tot rust komen en zich thuis voelen: van beplanting binnen tot daktuinen en parken in de stad. Ik studeer Spatial Design aan de HKU, werk als junior designer bij Blooming Buildings en sta open voor nieuwe projecten en samenwerkingen.</p>
         </div>
     </div>
 
@@ -61,46 +50,45 @@
 
     <div class="projects-grid" id="projects">
 
-        <div class="card" onclick="window.location.href='/thee';">
-             <img src="images/thee/t1.avif" alt="">
-             <div class="card-text">ZULLEN WE EVEN THEE DRINKEN?</div>
-        </div>
+        <a class="card card-stamp" href="/pyramidpark">
+             <span class="card-logo" style="--logo: url('images/logos/pyramidpark-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">PYRAMID PARK</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/pachamama';">
-             <img src="images/pachamama/p6.avif" alt="">
-             <div class="card-text">PACHAMAMA</div>
-        </div>  
+        <a class="card card-stamp" href="/fenix">
+             <span class="card-logo" style="--logo: url('images/logos/fenix-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">ISE FENIX PROJECT</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/fenix';">
-             <img src="images/fenix/f1.avif" alt="">
-             <div class="card-text">ISE FENIX</div>
-        </div>
+        <a class="card card-stamp" href="/thee">
+             <span class="card-logo" style="--logo: url('images/logos/thee-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">ZULLEN WE EVEN THEE DRINKEN?</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/pyramidpark';">
-             <img src="images/placeholders/p2.avif" alt="">
-             <div class="card-text">PYRAMID PARK</div>
-        </div>
+        <a class="card card-stamp" href="/nietje">
+             <span class="card-logo" style="--logo: url('images/logos/nietje-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">HET NIETJE</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/nietje';">
-             <img src="images/placeholders/p4.avif" alt="">
-             <div class="card-text">HET NIETJE</div>
-        </div>
+        <a class="card card-stamp" href="/arcadia">
+             <span class="card-logo" style="--logo: url('images/logos/arcadia-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">ARCADIA BRUG</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/arcadia';">
-             <img src="images/arcadia/a1.avif" alt="">
-             <div class="card-text">ARCADIA</div>
-        </div>
+        <a class="card card-stamp" href="/westerpark">
+             <span class="card-logo" style="--logo: url('images/logos/westerpark-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">LANDMARKS WESTERPARK</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/westerpark';">
-             <img src="images/placeholders/p6.avif" alt="">
-             <div class="card-text">LANDMARKS WESTERPARK</div>
-        </div>
+        <a class="card card-stamp" href="/greenstreams">
+             <span class="card-logo" style="--logo: url('images/logos/greenstreams-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">GREEN STREAMS</div>
+        </a>
 
-        <div class="card" onclick="window.location.href='/greenstreams';">
-             <img src="images/placeholders/p7.avif" alt="">
-             <div class="card-text">GREEN STREAMS</div>
-        </div>
-
+        <a class="card card-stamp" href="/pachamama">
+             <span class="card-logo" style="--logo: url('images/logos/pachamama-mark.svg')" aria-hidden="true"></span>
+             <div class="card-name">PACHAMAMA</div>
+        </a>
 
     </div>
 
@@ -109,15 +97,13 @@
     <section id="contact">
         <div class="contact-info">
             <p>
-                <a href="https://www.linkedin.com/in/thaya-callisaya-hilara-4525811b6/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://www.instagram.com/thaya_ch/">   <i class="fab fa-instagram"></i> Instagram</a>
-                <a href="mailto:thaya.callisaya@gmail.com">   <i class="fas fa-envelope"></i> E-mail</a>
+                <a href="https://www.linkedin.com/in/thaya-callisaya-hilara-4525811b6/" target="_blank" rel="noopener"><span class="stamp stamp-linkedin" aria-hidden="true"></span> LinkedIn</a>
+                <a href="https://www.instagram.com/thaya_ch/" target="_blank" rel="noopener"><span class="stamp stamp-instagram" aria-hidden="true"></span> Instagram</a>
+                <a href="mailto:thaya.callisaya@gmail.com"><span class="stamp stamp-email" aria-hidden="true"></span> E-mail</a>
             </p>
         </div>
     </section>
-    
 
-        
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>   
 </html>
